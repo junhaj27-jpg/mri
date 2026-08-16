@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIDLC-MRI Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <a class="brand" href="/">AIDLC-MRI</a>
+    <div class="menu">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/studies">Studies</a>
+      <a href="/viewer">2D Viewer</a>
+      <a href="/volume">Volume</a>
+      <a href="/three-d">3D Viewer</a>
+      <a href="/ai">AI Assist</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="card hero-copy">
+      <span class="badge">Research Prototype</span>
+      <h1>Brain MRI 2D/3D Visualization Web Service</h1>
+      <p>Local DICOM MRI volume을 백엔드에서 읽고, 프론트엔드에서 2D slice와 brain-only 3D mesh를 확인하는 포트폴리오용 MVP입니다.</p>
+      <div class="actions">
+        <a class="btn secondary" href="/studies">Studies 보기</a>
+        <a class="btn" href="/viewer">2D Viewer 열기</a>
+        <a class="btn secondary" href="/volume">Volume 보기</a>
+        <a class="btn secondary" href="/three-d">3D Viewer 열기</a>
+      </div>
+      <p class="notice">Viewer only. Not for diagnosis. Final medical decisions must follow a clinician's interpretation.</p>
+    </div>
+
+    <div class="card">
+      <h2>현재 로드 상태</h2>
+      <div class="grid three">
+        <div><div class="stat" id="loadedStat">-</div><div class="small">Loaded</div></div>
+        <div><div class="stat" id="seriesStat">-</div><div class="small">Series</div></div>
+        <div><div class="stat" id="meshStat">-</div><div class="small">Mesh</div></div>
+      </div>
+      <div class="status-list">
+        <div><span>Source</span><strong id="sourceText">-</strong></div>
+        <div><span>Shape</span><strong id="shapeText">-</strong></div>
+        <div><span>Spacing</span><strong id="spacingText">-</strong></div>
+        <div><span>Series</span><strong id="seriesText">-</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <a class="card feature-card" href="/studies">
+      <span class="badge green">Studies</span>
+      <h2>DICOM Series List</h2>
+      <p>mri2 data 폴더의 DICOM series를 정리해서 study label, file count, shape 기준으로 확인합니다.</p>
+    </a>
+    <a class="card feature-card" href="/viewer">
+      <span class="badge green">2D Review</span>
+      <h2>MRI Slice Viewer</h2>
+      <p>Sagittal, axial, coronal plane을 선택하고 slice index를 움직이며 mask overlay를 확인합니다.</p>
+    </a>
+    <a class="card feature-card" href="/volume">
+      <span class="badge green">Volume</span>
+      <h2>Tracking Summary</h2>
+      <p>참조 프로젝트처럼 T01~T14 mock tracking graph와 현재 brain mask volume 정보를 함께 표시합니다.</p>
+    </a>
+    <a class="card feature-card" href="/three-d">
+      <span class="badge green">3D Preview</span>
+      <h2>Brain Mask Surface</h2>
+      <p>HD-BET 결과 mask를 기반으로 안정적인 brain-only surface mesh를 생성하고 회전/확대합니다.</p>
+    </a>
+    <a class="card feature-card" href="/ai">
+      <span class="badge green">AI Assist</span>
+      <h2>Mask Pipeline Status</h2>
+      <p>HD-BET mask, mesh export, overlay 상태를 연구용 보조 결과로 요약합니다.</p>
+    </a>
+  </section>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script>
+async function loadDashboard() {
+  const status = await apiGet('/api/status');
+  const series = await apiGet('/api/series');
+  document.getElementById('loadedStat').textContent = status.loaded ? 'ON' : 'OFF';
+  document.getElementById('seriesStat').textContent = series.series.length;
+  document.getElementById('meshStat').textContent = status.mesh_available ? 'ON' : 'OFF';
+  document.getElementById('sourceText').textContent = status.source || '-';
+  document.getElementById('shapeText').textContent = status.shape ? status.shape.join(' x ') : '-';
+  document.getElementById('spacingText').textContent = status.spacing ? status.spacing.map(v => Number(v).toFixed(2)).join(' / ') : '-';
+  document.getElementById('seriesText').textContent = status.info?.SeriesDescription || status.source_label || '-';
+}
+loadDashboard().catch(showPageError);
+</script>
+</body>
+</html>

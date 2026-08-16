@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIDLC-MRI 2D Viewer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <a class="brand" href="/">AIDLC-MRI</a>
+    <div class="menu">
+      <a href="/">Dashboard</a>
+      <a href="/studies">Studies</a>
+      <a href="/viewer" class="active">2D Viewer</a>
+      <a href="/volume">Volume</a>
+      <a href="/three-d">3D Viewer</a>
+      <a href="/ai">AI Assist</a>
+    </div>
+  </nav>
+</header>
+
+<main class="review-shell">
+  <section class="review-hero">
+    <span class="badge green">2D Review</span>
+    <div>
+      <h1>Brain MRI slice viewer</h1>
+      <p>DICOM volume을 백엔드에서 로드하고, 프론트엔드에서 plane과 slice를 바꾸며 grayscale 단면과 brain mask overlay를 확인합니다.</p>
+    </div>
+  </section>
+
+  <section class="review-workspace two-column">
+    <aside class="review-panel">
+      <div class="panel-scroll">
+        <h2>Volume</h2>
+        <label>DICOM series
+          <select id="seriesSelect"></select>
+        </label>
+        <button class="btn" id="loadButton" type="button">Load volume</button>
+
+        <hr>
+
+        <label>Slice plane
+          <select id="planeSelect">
+            <option value="sagittal">sagittal</option>
+            <option value="axial">axial</option>
+            <option value="coronal">coronal</option>
+          </select>
+        </label>
+        <label>Slice index
+          <input id="sliceRange" type="range" min="0" max="255" value="127">
+        </label>
+        <input id="sliceValue" type="number" min="0" max="255" value="127">
+        <label>Mask overlay
+          <select id="maskToggle">
+            <option value="0">off</option>
+            <option value="1" selected>on</option>
+          </select>
+        </label>
+        <label>Overlay type
+          <select id="overlayTypeSelect">
+            <option value="brain_mask">brain mask</option>
+            <option value="region_selected">selected region</option>
+            <option value="region_all">all region colors</option>
+          </select>
+        </label>
+        <label>Region
+          <select id="regionSelect">
+            <option value="Cerebrum">Cerebrum</option>
+            <option value="Cerebellum">Cerebellum</option>
+            <option value="Brainstem">Brainstem</option>
+            <option value="Ventricle">Ventricle</option>
+            <option value="Hippocampus">Hippocampus</option>
+            <option value="Basal Ganglia">Basal Ganglia</option>
+            <option value="Thalamus">Thalamus</option>
+            <option value="Target Region/Tumor">Target Region/Tumor</option>
+          </select>
+        </label>
+        <button class="btn secondary" id="refreshSliceButton" type="button">Refresh slice</button>
+        <button class="btn secondary" id="maskButton" type="button">Generate/check brain mask</button>
+
+        <div class="status-list">
+          <div><span>Source</span><strong id="sourceText">-</strong></div>
+          <div><span>Shape</span><strong id="shapeText">-</strong></div>
+          <div><span>Spacing</span><strong id="spacingText">-</strong></div>
+          <div><span>Series</span><strong id="seriesText">-</strong></div>
+          <div><span>Mask source</span><strong id="maskSourceText">-</strong></div>
+          <div><span>Mask</span><strong id="maskText">not checked</strong></div>
+          <div><span>Mask ratio</span><strong id="maskRatioText">-</strong></div>
+          <div><span>Mask unique</span><strong id="maskUniqueText">-</strong></div>
+          <div><span>Mask status</span><strong id="maskStatusText">-</strong></div>
+          <div><span>Components</span><strong id="componentCountText">-</strong></div>
+          <div><span>Largest comp</span><strong id="largestComponentText">-</strong></div>
+          <div><span>Hole ratio</span><strong id="holeRatioText">-</strong></div>
+          <div><span>Edge leakage</span><strong id="edgeLeakageText">-</strong></div>
+          <div><span>Region status</span><strong id="regionStatusText">-</strong></div>
+          <div><span>Label map</span><strong id="regionLabelmapText">-</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="review-panel main-review-panel">
+      <div class="review-main-head">
+        <div class="review-title">
+          <span class="badge green">Viewer only</span>
+          <h2 id="sliceTitle">Sagittal slice</h2>
+          <p id="disclaimer">Viewer only. Not for diagnosis.</p>
+        </div>
+        <div class="review-actions single">
+          <a class="btn secondary disabled" id="open3dLink" href="/three-d" aria-disabled="true">Open 3D</a>
+        </div>
+      </div>
+      <div class="clinical-image-stage">
+        <img id="sliceImage" alt="MRI slice">
+        <div class="slice-debug-panel hidden" id="sliceErrorPanel">
+          <strong>Slice image failed to load</strong>
+          <dl>
+            <dt>Request URL</dt><dd id="sliceErrorUrl">-</dd>
+            <dt>HTTP status</dt><dd id="sliceErrorStatus">-</dd>
+            <dt>Backend message</dt><dd id="sliceErrorMessage">-</dd>
+            <dt>Plane</dt><dd id="sliceErrorPlane">-</dd>
+            <dt>Slice index</dt><dd id="sliceErrorIndex">-</dd>
+            <dt>Volume loaded</dt><dd id="sliceErrorLoaded">-</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/viewer.js?v=mask-overlay-default-on-1"></script>
+</body>
+</html>

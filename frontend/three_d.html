@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIDLC-MRI 3D Viewer</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <a class="brand" href="/">AIDLC-MRI</a>
+    <div class="menu">
+      <a href="/">Dashboard</a>
+      <a href="/studies">Studies</a>
+      <a href="/viewer">2D Viewer</a>
+      <a href="/volume">Volume</a>
+      <a href="/three-d" class="active">3D Viewer</a>
+      <a href="/ai">AI Assist</a>
+    </div>
+  </nav>
+</header>
+
+<main class="three-workspace">
+  <section class="three-controls">
+    <span class="badge green">3D Preview</span>
+    <h1 id="surfaceTitle">Debug threshold mask preview - not final brain extraction</h1>
+    <p class="lead">Final brain-only 3D is enabled only when SynthStrip, HD-BET, or cached brain_mask.nii.gz is valid.</p>
+
+    <label>DICOM series
+      <select id="seriesSelect"></select>
+    </label>
+    <button class="btn" id="loadButton" type="button">Load volume</button>
+
+    <section class="real-slice-panel">
+      <div class="real-slice-head">
+        <span class="badge green">Preview slice</span>
+        <strong id="seriesText">-</strong>
+      </div>
+      <div class="real-slice-frame">
+        <img id="sliceImage" alt="MRI slice preview">
+        <div class="slice-debug-panel hidden" id="sliceErrorPanel">
+          <strong>Slice preview failed to load</strong>
+          <dl>
+            <dt>Requested URL</dt><dd id="sliceErrorUrl">-</dd>
+            <dt>HTTP status</dt><dd id="sliceErrorStatus">-</dd>
+            <dt>Selected series</dt><dd id="sliceErrorSeries">-</dd>
+            <dt>Plane</dt><dd id="sliceErrorPlane">-</dd>
+            <dt>Slice index</dt><dd id="sliceErrorIndex">-</dd>
+            <dt>Overlay</dt><dd id="sliceErrorOverlay">-</dd>
+            <dt>Volume loaded</dt><dd id="sliceErrorLoaded">-</dd>
+            <dt>Mask exists</dt><dd id="sliceErrorMaskExists">-</dd>
+            <dt>Backend error</dt><dd id="sliceErrorMessage">-</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="slice-toolbar">
+        <input id="sliceRange" type="range" min="0" max="255" value="127">
+        <span id="sliceValueLabel">127</span>
+      </div>
+    </section>
+
+    <div class="form-grid compact-grid">
+      <label>Plane
+        <select id="planeSelect">
+          <option value="sagittal">sagittal</option>
+          <option value="axial">axial</option>
+          <option value="coronal">coronal</option>
+        </select>
+      </label>
+      <label>Mask overlay
+        <select id="maskToggle">
+          <option value="0">off</option>
+          <option value="1" selected>on</option>
+        </select>
+      </label>
+      <label>Gaussian sigma
+        <input id="sigmaInput" type="number" min="0.5" max="3" step="0.1" value="1.0">
+      </label>
+      <label>Smoothing iterations
+        <input id="smoothInput" type="number" min="0" max="20" step="1" value="5">
+      </label>
+      <label>Downsample
+        <input id="downsampleInput" type="number" min="1" max="5" step="1" value="2">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="maskButton" type="button">Generate/check brain mask</button>
+      <button class="btn secondary" id="rebuildMaskButton" type="button">Rebuild mask</button>
+      <button class="btn secondary" id="clearOutputsButton" type="button">Clear outputs</button>
+      <button class="btn secondary" id="runHdbetButton" type="button">Run HD-BET</button>
+      <button class="btn secondary" id="debugMeshButton" type="button">Generate Preview 3D from Debug Mask</button>
+      <button class="btn" id="meshButton" type="button">Generate Final 3D</button>
+      <a class="btn secondary" href="/viewer">2D Viewer</a>
+    </div>
+    <p class="notice" id="maskWarningText">Debug mask only. Not for diagnosis. Preview mesh only. Final brain-only 3D requires SynthStrip or HD-BET.</p>
+
+    <section class="mesh-state-panel">
+      <div><span>Volume loaded</span><strong id="volumeLoadedText">false</strong></div>
+      <div><span>Mask type</span><strong id="maskTypeText">none</strong></div>
+      <div><span>Mask voxel count</span><strong id="maskVoxelCountText">0</strong></div>
+      <div><span>Mesh API status</span><strong id="meshApiStatusText">none</strong></div>
+      <div><span>Mesh status</span><strong id="meshStatusText">none</strong></div>
+      <div><span>Mesh path</span><strong id="activeMeshPathText">-</strong></div>
+      <div><span>GLB URL</span><strong id="glbUrlText">-</strong></div>
+      <div><span>File exists</span><strong id="meshFileExistsText">false</strong></div>
+      <div><span>File size</span><strong id="meshFileSizeText">0</strong></div>
+      <div><span>Vertex count</span><strong id="meshVertexCountText">-</strong></div>
+      <div><span>Face count</span><strong id="meshFaceCountText">-</strong></div>
+      <div><span>Last error</span><strong id="meshLastErrorText">-</strong></div>
+    </section>
+
+    <section class="region-panel">
+      <span class="badge green">Region Segmentation</span>
+      <div class="form-grid compact-grid">
+        <label>Region overlay
+          <select id="regionOverlayToggle">
+            <option value="0">off</option>
+            <option value="selected">selected region</option>
+            <option value="all">all regions</option>
+          </select>
+        </label>
+        <label>Selected region
+          <select id="regionSelect">
+            <option value="Whole brain">Whole brain</option>
+            <option value="Cerebrum">Cerebrum</option>
+            <option value="Cerebellum">Cerebellum</option>
+            <option value="Brainstem">Brainstem</option>
+            <option value="Ventricle">Ventricle</option>
+            <option value="Hippocampus">Hippocampus</option>
+            <option value="Basal Ganglia">Basal Ganglia</option>
+            <option value="Thalamus">Thalamus</option>
+            <option value="White Matter">White Matter</option>
+            <option value="Gray Matter">Gray Matter</option>
+            <option value="Target Region/Tumor">Target Region/Tumor</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="runRegionButton" type="button">Run region segmentation</button>
+        <button class="btn secondary" id="loadRegionButton" type="button">Load label map</button>
+        <button class="btn secondary" id="buildRegionMeshButton" type="button">Build selected region 3D</button>
+        <button class="btn secondary" id="buildAllRegionMeshesButton" type="button">Build all region meshes</button>
+        <button class="btn secondary" id="exportRegionCsvButton" type="button">Export region volumes CSV</button>
+      </div>
+      <p class="notice" id="regionWarningText">Region segmentation requires SynthSeg or FastSurfer. Threshold-based region segmentation is disabled.</p>
+    </section>
+
+    <div class="status-list">
+      <div><span>Source</span><strong id="sourceText">-</strong></div>
+      <div><span>Shape</span><strong id="shapeText">-</strong></div>
+      <div><span>Spacing</span><strong id="spacingText">-</strong></div>
+      <div><span>Slice count</span><strong id="sliceCountText">-</strong></div>
+      <div><span>HD-BET installed</span><strong id="hdbetInstalledText">false</strong></div>
+      <div><span>SynthStrip available</span><strong id="synthstripAvailableText">false</strong></div>
+      <div><span>Mask source</span><strong id="maskSourceText">-</strong></div>
+      <div><span>Mask</span><strong id="maskText">not checked</strong></div>
+      <div><span>Mask shape</span><strong id="maskShapeText">-</strong></div>
+      <div><span>Mask sum</span><strong id="maskSumText">-</strong></div>
+      <div><span>Mask ratio</span><strong id="maskRatioText">-</strong></div>
+      <div><span>Mask unique</span><strong id="maskUniqueText">-</strong></div>
+      <div><span>Mask status</span><strong id="maskStatusText">-</strong></div>
+      <div><span>Reliable mask</span><strong id="reliableMaskText">false</strong></div>
+      <div><span>Components</span><strong id="componentCountText">-</strong></div>
+      <div><span>Largest comp</span><strong id="largestComponentText">-</strong></div>
+      <div><span>Hole ratio</span><strong id="holeRatioText">-</strong></div>
+      <div><span>Edge leakage</span><strong id="edgeLeakageText">-</strong></div>
+      <div><span>Input NIfTI path</span><strong id="inputNiftiPathText">-</strong></div>
+      <div><span>Brain mask path</span><strong id="brainMaskPathText">-</strong></div>
+      <div><span>Brain-only path</span><strong id="brainOnlyPathText">-</strong></div>
+      <div><span>Mesh path</span><strong id="meshPathText">-</strong></div>
+      <div><span>Debug mesh path</span><strong id="debugMeshPathText">-</strong></div>
+      <div><span>SynthSeg available</span><strong id="synthsegAvailableText">false</strong></div>
+      <div><span>FastSurfer available</span><strong id="fastsurferAvailableText">false</strong></div>
+      <div><span>Region label map</span><strong id="regionLabelmapText">-</strong></div>
+      <div><span>Region status</span><strong id="regionStatusText">-</strong></div>
+      <div><span>Region volume</span><strong id="regionVolumeText">-</strong></div>
+      <div><span>Region mesh path</span><strong id="regionMeshPathText">-</strong></div>
+      <div><span>Region CSV</span><strong id="regionCsvPathText">-</strong></div>
+      <div><span>Last error</span><strong id="lastErrorText">-</strong></div>
+      <div><span>Mesh</span><strong id="meshText">-</strong></div>
+    </div>
+    <p class="notice" id="disclaimer">Viewer only. Not for diagnosis.</p>
+  </section>
+
+  <section class="three-stage">
+    <iframe id="meshFrame" title="3D brain mesh"></iframe>
+  </section>
+</main>
+
+<script src="/static/js/common.js"></script>
+  <script src="/static/js/three_d.js?v=mask-overlay-default-on-1"></script>
+</body>
+</html>
