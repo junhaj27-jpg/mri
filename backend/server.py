@@ -36,6 +36,7 @@ from brain_mask import create_brain_mask, create_filled_brain_surface_mask, refi
 from mesh_builder import BrainMesh, build_brain_mesh_from_mask, build_final_brain_mesh_from_mask, build_mesh_from_mask, export_glb
 from mri_loader import MRIData, discover_dicom_series, load_dicom, load_nifti, load_nifti_mask, save_brain_extracted, save_nifti_mask, save_nifti_volume
 from preprocessing import normalize_intensity, plane_length, slice_from_plane
+from utils.overlays import draw_slice_png as draw_shared_slice_png
 from region_segmentation import (
     REGION_COLORS,
     REGION_GROUPS,
@@ -2685,19 +2686,7 @@ def render_mask_overlay_png(mri_data: MRIData, mask: np.ndarray, query: dict[str
 
 
 def draw_slice_png(image: np.ndarray, mask_slice: np.ndarray | None = None) -> bytes:
-    fig, ax = plt.subplots(figsize=(7, 7), dpi=120)
-    ax.imshow(image, cmap="gray", vmin=0, vmax=1)
-    if mask_slice is not None:
-        binary = np.asarray(mask_slice) > 0.5
-        rgba = np.zeros((*binary.shape, 4), dtype=np.float32)
-        rgba[binary] = (1.0, 0.88, 0.0, 0.35)
-        ax.imshow(rgba)
-    ax.axis("off")
-    fig.tight_layout(pad=0)
-    buffer = io.BytesIO()
-    fig.savefig(buffer, format="png", bbox_inches="tight", pad_inches=0)
-    plt.close(fig)
-    return buffer.getvalue()
+    return draw_shared_slice_png(image, mask_slice)
 
 
 def render_region_overlay_png(mri_data: MRIData, labelmap_path: Path, query: dict[str, list[str]]) -> bytes:

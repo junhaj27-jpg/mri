@@ -1,0 +1,25 @@
+model,volume_id,condition,dice,iou
+Threshold,standard-01,standard,0.6978723404255319,0.5359477124183006
+Threshold,standard-08,standard,0.7812301838934687,0.6409989594172737
+Threshold,standard-13,standard,0.6275468622656887,0.45724465558194777
+Threshold,standard-17,standard,0.7505270555165144,0.6006749156355455
+Threshold,low_contrast-03,low_contrast,0.22385076615589608,0.12603150787696923
+Threshold,low_contrast-10,low_contrast,0.0,0.0
+Threshold,low_contrast-13,low_contrast,0.5772747061384415,0.4057527539779682
+Threshold,low_contrast-17,low_contrast,0.20787746170678337,0.115995115995116
+Threshold,high_noise-00,high_noise,0.0,0.0
+Threshold,high_noise-02,high_noise,0.8779507785032646,0.7824529991047449
+Threshold,high_noise-04,high_noise,0.8380681818181818,0.7212713936430318
+Threshold,high_noise-16,high_noise,0.8592297476759628,0.7532013969732246
+Tiny U-Net,standard-01,standard,0.9720404521118382,0.9456018518518519
+Tiny U-Net,standard-08,standard,0.9804858622062923,0.96171875
+Tiny U-Net,standard-13,standard,0.9583074051026758,0.9199522102747909
+Tiny U-Net,standard-17,standard,0.9748973071656778,0.9510240427426536
+Tiny U-Net,low_contrast-03,low_contrast,0.9519397799652577,0.9082872928176795
+Tiny U-Net,low_contrast-10,low_contrast,1.0,1.0
+Tiny U-Net,low_contrast-13,low_contrast,0.9554690877648077,0.9147350993377483
+Tiny U-Net,low_contrast-17,low_contrast,0.9575707154742097,0.9185953711093376
+Tiny U-Net,high_noise-00,high_noise,1.0,1.0
+Tiny U-Net,high_noise-02,high_noise,0.949208083014746,0.9033264033264033
+Tiny U-Net,high_noise-04,high_noise,0.9577235772357724,0.9188767550702028
+Tiny U-Net,high_noise-16,high_noise,0.9672131147540983,0.9365079365079365

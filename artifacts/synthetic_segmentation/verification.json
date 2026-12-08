@@ -1,0 +1,372 @@
+{
+  "recorded_at_utc": "2026-12-08T00:14:42.047983+00:00",
+  "repository": "https://github.com/junhaj27-jpg/mri",
+  "baseline_commit": "f9f4830",
+  "starting_branch": "main",
+  "starting_status_short": "",
+  "commands": [
+    "git clone --filter=blob:none https://github.com/junhaj27-jpg/mri.git outputs/Brain-MRI",
+    "git status --short; git remote -v; git branch --show-current; git log -1 --oneline",
+    "python -m segmentation.generate --out data/synthetic_segmentation --seed 42",
+    "python -m segmentation.train --data data/synthetic_segmentation --out artifacts/synthetic_segmentation --epochs 40 --seed 42",
+    "python -m segmentation.evaluate --data data/synthetic_segmentation --run artifacts/synthetic_segmentation",
+    "python -m pytest -q -p no:cacheprovider --tb=short"
+  ],
+  "source": "Self-generated CC0 synthetic ellipsoid ROI volumes; no patient scans or anatomical labels",
+  "dataset_seed": 42,
+  "training_seed": 42,
+  "split_unit": "original synthetic volume ID",
+  "volumes": {
+    "train": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "slices": {
+    "train": 288,
+    "validation": 96,
+    "test": 96
+  },
+  "intersection_train_validation_test": 0,
+  "test_labels_loaded_during_training": false,
+  "selection_used": "validation macro-volume Dice only",
+  "normalization": "existing normalize_intensity, per-volume 1st/99.5th percentiles; no labels, no cross-volume fitting",
+  "environment": {
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.12.14",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.4.2",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "dependency_versions": {
+    "torch": "2.10.0",
+    "numpy": "2.4.2",
+    "scipy": "1.18.1",
+    "scikit-image": "0.25.2",
+    "nibabel": "5.4.2",
+    "pydicom": "3.0.2",
+    "matplotlib": "3.11.0",
+    "pillow": "12.1.1",
+    "pytest": "9.0.2"
+  },
+  "execution_setup": {
+    "python": "Bundled Python 3.12",
+    "PYTHONPATH": "<workspace>/work/deps",
+    "MPLCONFIGDIR": "<workspace>/work/mpl-segmentation",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "installation": "Workspace-only PyPI wheel extraction with SHA256 verification; no global Python mutation"
+  },
+  "selection": {
+    "baseline_percentile": 90,
+    "unet_epoch": 40,
+    "unet_probability_threshold": 0.65
+  },
+  "metrics": {
+    "Threshold": {
+      "macro_volume": {
+        "dice": 0.5367856736749778,
+        "iou": 0.4282976175520102
+      },
+      "macro_slice_all": {
+        "dice": 0.3270988594277599,
+        "iou": 0.29249024175326005
+      },
+      "macro_slice_positive_truth": {
+        "dice": 0.7600372626266239,
+        "iou": 0.6769765802078241
+      },
+      "macro_volume_positive_truth": {
+        "dice": 0.6441428084099734,
+        "iou": 0.5139571410624122
+      },
+      "pooled_voxel": {
+        "dice": 0.6359931165655285,
+        "iou": 0.46626826029216467
+      },
+      "by_condition": {
+        "high_noise": {
+          "dice": 0.6438121769993523,
+          "iou": 0.5642314474302503
+        },
+        "low_contrast": {
+          "dice": 0.2522507335002802,
+          "iou": 0.16194484446251337
+        },
+        "standard": {
+          "dice": 0.7142941105253009,
+          "iou": 0.5587165607632669
+        }
+      },
+      "volumes": 12,
+      "slices": 96,
+      "positive_truth_slices": 40,
+      "empty_truth_slices": 56,
+      "empty_truth_volumes": 2,
+      "per_volume": [
+        {
+          "volume_id": "standard-01",
+          "condition": "standard",
+          "dice": 0.6978723404255319,
+          "iou": 0.5359477124183006
+        },
+        {
+          "volume_id": "standard-08",
+          "condition": "standard",
+          "dice": 0.7812301838934687,
+          "iou": 0.6409989594172737
+        },
+        {
+          "volume_id": "standard-13",
+          "condition": "standard",
+          "dice": 0.6275468622656887,
+          "iou": 0.45724465558194777
+        },
+        {
+          "volume_id": "standard-17",
+          "condition": "standard",
+          "dice": 0.7505270555165144,
+          "iou": 0.6006749156355455
+        },
+        {
+          "volume_id": "low_contrast-03",
+          "condition": "low_contrast",
+          "dice": 0.22385076615589608,
+          "iou": 0.12603150787696923
+        },
+        {
+          "volume_id": "low_contrast-10",
+          "condition": "low_contrast",
+          "dice": 0.0,
+          "iou": 0.0
+        },
+        {
+          "volume_id": "low_contrast-13",
+          "condition": "low_contrast",
+          "dice": 0.5772747061384415,
+          "iou": 0.4057527539779682
+        },
+        {
+          "volume_id": "low_contrast-17",
+          "condition": "low_contrast",
+          "dice": 0.20787746170678337,
+          "iou": 0.115995115995116
+        },
+        {
+          "volume_id": "high_noise-00",
+          "condition": "high_noise",
+          "dice": 0.0,
+          "iou": 0.0
+        },
+        {
+          "volume_id": "high_noise-02",
+          "condition": "high_noise",
+          "dice": 0.8779507785032646,
+          "iou": 0.7824529991047449
+        },
+        {
+          "volume_id": "high_noise-04",
+          "condition": "high_noise",
+          "dice": 0.8380681818181818,
+          "iou": 0.7212713936430318
+        },
+        {
+          "volume_id": "high_noise-16",
+          "condition": "high_noise",
+          "dice": 0.8592297476759628,
+          "iou": 0.7532013969732246
+        }
+      ]
+    },
+    "Tiny U-Net": {
+      "macro_volume": {
+        "dice": 0.9687379487329478,
+        "iou": 0.9398854760865504
+      },
+      "macro_slice_all": {
+        "dice": 0.9839502214688007,
+        "iou": 0.9692604946033332
+      },
+      "macro_slice_positive_truth": {
+        "dice": 0.9614805315251218,
+        "iou": 0.9262251870479996
+      },
+      "macro_volume_positive_truth": {
+        "dice": 0.9624855384795377,
+        "iou": 0.9278625713038604
+      },
+      "pooled_voxel": {
+        "dice": 0.9631309668231447,
+        "iou": 0.9288839149455692
+      },
+      "by_condition": {
+        "high_noise": {
+          "dice": 0.9685361937511542,
+          "iou": 0.9396777737261357
+        },
+        "low_contrast": {
+          "dice": 0.9662448958010688,
+          "iou": 0.9354044408161915
+        },
+        "standard": {
+          "dice": 0.971432756646621,
+          "iou": 0.9445742137173241
+        }
+      },
+      "volumes": 12,
+      "slices": 96,
+      "positive_truth_slices": 40,
+      "empty_truth_slices": 56,
+      "empty_truth_volumes": 2,
+      "per_volume": [
+        {
+          "volume_id": "standard-01",
+          "condition": "standard",
+          "dice": 0.9720404521118382,
+          "iou": 0.9456018518518519
+        },
+        {
+          "volume_id": "standard-08",
+          "condition": "standard",
+          "dice": 0.9804858622062923,
+          "iou": 0.96171875
+        },
+        {
+          "volume_id": "standard-13",
+          "condition": "standard",
+          "dice": 0.9583074051026758,
+          "iou": 0.9199522102747909
+        },
+        {
+          "volume_id": "standard-17",
+          "condition": "standard",
+          "dice": 0.9748973071656778,
+          "iou": 0.9510240427426536
+        },
+        {
+          "volume_id": "low_contrast-03",
+          "condition": "low_contrast",
+          "dice": 0.9519397799652577,
+          "iou": 0.9082872928176795
+        },
+        {
+          "volume_id": "low_contrast-10",
+          "condition": "low_contrast",
+          "dice": 1.0,
+          "iou": 1.0
+        },
+        {
+          "volume_id": "low_contrast-13",
+          "condition": "low_contrast",
+          "dice": 0.9554690877648077,
+          "iou": 0.9147350993377483
+        },
+        {
+          "volume_id": "low_contrast-17",
+          "condition": "low_contrast",
+          "dice": 0.9575707154742097,
+          "iou": 0.9185953711093376
+        },
+        {
+          "volume_id": "high_noise-00",
+          "condition": "high_noise",
+          "dice": 1.0,
+          "iou": 1.0
+        },
+        {
+          "volume_id": "high_noise-02",
+          "condition": "high_noise",
+          "dice": 0.949208083014746,
+          "iou": 0.9033264033264033
+        },
+        {
+          "volume_id": "high_noise-04",
+          "condition": "high_noise",
+          "dice": 0.9577235772357724,
+          "iou": 0.9188767550702028
+        },
+        {
+          "volume_id": "high_noise-16",
+          "condition": "high_noise",
+          "dice": 0.9672131147540983,
+          "iou": 0.9365079365079365
+        }
+      ]
+    }
+  },
+  "training_seconds": 140.69012739998288,
+  "tests": {
+    "passed": 13,
+    "failed": 0,
+    "seconds": 17.59,
+    "initial_run": "11 passed; 2 additional safeguards added and full suite rerun"
+  },
+  "overlay_regression": "Original git HEAD renderer extracted and executed versus shared renderer: identical PNG bytes for three fixtures",
+  "source_sha256": {
+    "mri_loader.py": "1debfa8b3d5f281dfbc70fd17cdb0818f9cc5e42e1ca5262794d357c1dda4cfb",
+    "preprocessing.py": "e19efc0468024bec3da032d805fda0fa5ed4bd94b522c456bb38760a55c81ed2",
+    "utils/tumor_analysis.py": "467235be2a0472e431f41239d49cd275590404dc179bbab5a635928313875ca2",
+    "utils/overlays.py": "0ee2e88f06b8532838059edb1957a85ccb46d5148395ee31cf214ffc0881e8da",
+    "backend/server.py": "4d39dc24dff65246c53de9c9eb56d7a94f476be981fa5b360b29d757f1ffadba",
+    "segmentation/data.py": "b0afe656946061134c2c10e885a37ca2c93cacedf5a5c2bbfaf34f3c1f5981ec",
+    "segmentation/model.py": "57dd4a3d1d7e3dc8f1089ec89bb881fef7eee05a422543c7f5e4df3240aaeb81",
+    "segmentation/train.py": "06ec948b6e701d8e646bfca8b9d3062495034f1d7a3f3d2b37269514970713f1",
+    "segmentation/evaluate.py": "610a9625d5b2f1f0979f092a5625d62361460f5029ac2bf3f93e28f0ff1fb9b4",
+    "segmentation/metrics.py": "a0d2c891fcd5e12c7d88a191cdb750a1f5d8de37c29e89f52afc646ac36636e9",
+    "tests/test_segmentation.py": "1074f20d29f01d331d0e953a7d8ff20217f0c5eb435478d11bbb1169200674c9"
+  },
+  "checks": {
+    "figure_visually_reviewed": true,
+    "existing_patient_viewer_smoke": "Not run; requires a loaded original viewer dataset",
+    "external_skull_stripping": "Not run",
+    "brain_markdown_file_links": {
+      "checked": 32,
+      "broken": 0
+    },
+    "portfolio_markdown_file_links": "Markdown relative file links: 103 checked, 0 broken",
+    "frozen_checkpoint_matches_best_validation_history": true,
+    "reloaded_validation_prediction_matches_selected_score": true,
+    "all_60_image_fingerprints_unique": true,
+    "git_diff_check": "pass in both repositories",
+    "python_ast": "pass",
+    "strict_json": "pass"
+  },
+  "publication": "Local implementation and validation only; no commit, push or external deployment performed",
+  "changed_files": {
+    "Brain-MRI": [
+      ".gitignore",
+      "README.md",
+      "backend/server.py",
+      "artifacts/synthetic_segmentation/best.pt",
+      "artifacts/synthetic_segmentation/comparison.png",
+      "artifacts/synthetic_segmentation/example_1_overlay.png",
+      "artifacts/synthetic_segmentation/example_2_overlay.png",
+      "artifacts/synthetic_segmentation/example_3_overlay.png",
+      "artifacts/synthetic_segmentation/example_4_overlay.png",
+      "artifacts/synthetic_segmentation/history.csv",
+      "artifacts/synthetic_segmentation/manifest.json",
+      "artifacts/synthetic_segmentation/metrics.json",
+      "artifacts/synthetic_segmentation/per_volume.csv",
+      "artifacts/synthetic_segmentation/selection.json",
+      "artifacts/synthetic_segmentation/tests.txt",
+      "artifacts/synthetic_segmentation/training.log",
+      "artifacts/synthetic_segmentation/verification.json",
+      "docs/synthetic_segmentation.md",
+      "requirements-segmentation.txt",
+      "segmentation/__init__.py",
+      "segmentation/data.py",
+      "segmentation/evaluate.py",
+      "segmentation/generate.py",
+      "segmentation/metrics.py",
+      "segmentation/model.py",
+      "segmentation/train.py",
+      "tests/test_segmentation.py",
+      "utils/overlays.py"
+    ],
+    "Neuroage-Mas": [
+      "docs/ai_ml_portfolio.md",
+      "docs/projects/brain_mri.md",
+      "docs/brain_mri_segmentation_results.json"
+    ]
+  }
+}

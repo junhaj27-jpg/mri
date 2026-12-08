@@ -1,0 +1,314 @@
+{
+  "source": "Self-generated CC0 synthetic ellipsoid ROI volumes; no patient scans or anatomical labels",
+  "seed": 42,
+  "split_unit": "original volume ID; all 8 slices stay together",
+  "selection": "Frozen validation-selected baseline percentile, checkpoint and probability threshold; no test tuning",
+  "aggregation": "Primary: macro mean of per-volume 3D voxel overlap after 2D slice inference. Secondary: macro slice / positive-GT slice and pooled voxels. Both empty=1; only one empty=0.",
+  "environment": {
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.12.14",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.4.2",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "test": {
+    "Threshold": {
+      "macro_volume": {
+        "dice": 0.5367856736749778,
+        "iou": 0.4282976175520102
+      },
+      "macro_slice_all": {
+        "dice": 0.3270988594277599,
+        "iou": 0.29249024175326005
+      },
+      "macro_slice_positive_truth": {
+        "dice": 0.7600372626266239,
+        "iou": 0.6769765802078241
+      },
+      "macro_volume_positive_truth": {
+        "dice": 0.6441428084099734,
+        "iou": 0.5139571410624122
+      },
+      "pooled_voxel": {
+        "dice": 0.6359931165655285,
+        "iou": 0.46626826029216467
+      },
+      "by_condition": {
+        "high_noise": {
+          "dice": 0.6438121769993523,
+          "iou": 0.5642314474302503
+        },
+        "low_contrast": {
+          "dice": 0.2522507335002802,
+          "iou": 0.16194484446251337
+        },
+        "standard": {
+          "dice": 0.7142941105253009,
+          "iou": 0.5587165607632669
+        }
+      },
+      "volumes": 12,
+      "slices": 96,
+      "positive_truth_slices": 40,
+      "empty_truth_slices": 56,
+      "empty_truth_volumes": 2,
+      "per_volume": [
+        {
+          "volume_id": "standard-01",
+          "condition": "standard",
+          "dice": 0.6978723404255319,
+          "iou": 0.5359477124183006
+        },
+        {
+          "volume_id": "standard-08",
+          "condition": "standard",
+          "dice": 0.7812301838934687,
+          "iou": 0.6409989594172737
+        },
+        {
+          "volume_id": "standard-13",
+          "condition": "standard",
+          "dice": 0.6275468622656887,
+          "iou": 0.45724465558194777
+        },
+        {
+          "volume_id": "standard-17",
+          "condition": "standard",
+          "dice": 0.7505270555165144,
+          "iou": 0.6006749156355455
+        },
+        {
+          "volume_id": "low_contrast-03",
+          "condition": "low_contrast",
+          "dice": 0.22385076615589608,
+          "iou": 0.12603150787696923
+        },
+        {
+          "volume_id": "low_contrast-10",
+          "condition": "low_contrast",
+          "dice": 0.0,
+          "iou": 0.0
+        },
+        {
+          "volume_id": "low_contrast-13",
+          "condition": "low_contrast",
+          "dice": 0.5772747061384415,
+          "iou": 0.4057527539779682
+        },
+        {
+          "volume_id": "low_contrast-17",
+          "condition": "low_contrast",
+          "dice": 0.20787746170678337,
+          "iou": 0.115995115995116
+        },
+        {
+          "volume_id": "high_noise-00",
+          "condition": "high_noise",
+          "dice": 0.0,
+          "iou": 0.0
+        },
+        {
+          "volume_id": "high_noise-02",
+          "condition": "high_noise",
+          "dice": 0.8779507785032646,
+          "iou": 0.7824529991047449
+        },
+        {
+          "volume_id": "high_noise-04",
+          "condition": "high_noise",
+          "dice": 0.8380681818181818,
+          "iou": 0.7212713936430318
+        },
+        {
+          "volume_id": "high_noise-16",
+          "condition": "high_noise",
+          "dice": 0.8592297476759628,
+          "iou": 0.7532013969732246
+        }
+      ]
+    },
+    "Tiny U-Net": {
+      "macro_volume": {
+        "dice": 0.9687379487329478,
+        "iou": 0.9398854760865504
+      },
+      "macro_slice_all": {
+        "dice": 0.9839502214688007,
+        "iou": 0.9692604946033332
+      },
+      "macro_slice_positive_truth": {
+        "dice": 0.9614805315251218,
+        "iou": 0.9262251870479996
+      },
+      "macro_volume_positive_truth": {
+        "dice": 0.9624855384795377,
+        "iou": 0.9278625713038604
+      },
+      "pooled_voxel": {
+        "dice": 0.9631309668231447,
+        "iou": 0.9288839149455692
+      },
+      "by_condition": {
+        "high_noise": {
+          "dice": 0.9685361937511542,
+          "iou": 0.9396777737261357
+        },
+        "low_contrast": {
+          "dice": 0.9662448958010688,
+          "iou": 0.9354044408161915
+        },
+        "standard": {
+          "dice": 0.971432756646621,
+          "iou": 0.9445742137173241
+        }
+      },
+      "volumes": 12,
+      "slices": 96,
+      "positive_truth_slices": 40,
+      "empty_truth_slices": 56,
+      "empty_truth_volumes": 2,
+      "per_volume": [
+        {
+          "volume_id": "standard-01",
+          "condition": "standard",
+          "dice": 0.9720404521118382,
+          "iou": 0.9456018518518519
+        },
+        {
+          "volume_id": "standard-08",
+          "condition": "standard",
+          "dice": 0.9804858622062923,
+          "iou": 0.96171875
+        },
+        {
+          "volume_id": "standard-13",
+          "condition": "standard",
+          "dice": 0.9583074051026758,
+          "iou": 0.9199522102747909
+        },
+        {
+          "volume_id": "standard-17",
+          "condition": "standard",
+          "dice": 0.9748973071656778,
+          "iou": 0.9510240427426536
+        },
+        {
+          "volume_id": "low_contrast-03",
+          "condition": "low_contrast",
+          "dice": 0.9519397799652577,
+          "iou": 0.9082872928176795
+        },
+        {
+          "volume_id": "low_contrast-10",
+          "condition": "low_contrast",
+          "dice": 1.0,
+          "iou": 1.0
+        },
+        {
+          "volume_id": "low_contrast-13",
+          "condition": "low_contrast",
+          "dice": 0.9554690877648077,
+          "iou": 0.9147350993377483
+        },
+        {
+          "volume_id": "low_contrast-17",
+          "condition": "low_contrast",
+          "dice": 0.9575707154742097,
+          "iou": 0.9185953711093376
+        },
+        {
+          "volume_id": "high_noise-00",
+          "condition": "high_noise",
+          "dice": 1.0,
+          "iou": 1.0
+        },
+        {
+          "volume_id": "high_noise-02",
+          "condition": "high_noise",
+          "dice": 0.949208083014746,
+          "iou": 0.9033264033264033
+        },
+        {
+          "volume_id": "high_noise-04",
+          "condition": "high_noise",
+          "dice": 0.9577235772357724,
+          "iou": 0.9188767550702028
+        },
+        {
+          "volume_id": "high_noise-16",
+          "condition": "high_noise",
+          "dice": 0.9672131147540983,
+          "iou": 0.9365079365079365
+        }
+      ]
+    }
+  },
+  "test_inference_seconds": {
+    "Threshold": 0.08270820020698011,
+    "Tiny U-Net": 0.15833449992351234
+  },
+  "examples": [
+    {
+      "volume_id": "standard-01",
+      "condition": "standard",
+      "slice_index": 3,
+      "empty_truth": false,
+      "threshold": {
+        "dice": 0.9507575757575758,
+        "iou": 0.9061371841155235
+      },
+      "unet": {
+        "dice": 0.9764705882352941,
+        "iou": 0.9540229885057471
+      },
+      "overlay_file": "example_1_overlay.png"
+    },
+    {
+      "volume_id": "low_contrast-03",
+      "condition": "low_contrast",
+      "slice_index": 3,
+      "empty_truth": false,
+      "threshold": {
+        "dice": 0.4573002754820937,
+        "iou": 0.29642857142857143
+      },
+      "unet": {
+        "dice": 0.9578544061302682,
+        "iou": 0.9191176470588235
+      },
+      "overlay_file": "example_2_overlay.png"
+    },
+    {
+      "volume_id": "high_noise-02",
+      "condition": "high_noise",
+      "slice_index": 3,
+      "empty_truth": false,
+      "threshold": {
+        "dice": 0.9074733096085409,
+        "iou": 0.8306188925081434
+      },
+      "unet": {
+        "dice": 0.9464285714285714,
+        "iou": 0.8983050847457628
+      },
+      "overlay_file": "example_3_overlay.png"
+    },
+    {
+      "volume_id": "standard-01",
+      "condition": "standard",
+      "slice_index": 0,
+      "empty_truth": true,
+      "threshold": {
+        "dice": 0.0,
+        "iou": 0.0
+      },
+      "unet": {
+        "dice": 1.0,
+        "iou": 1.0
+      },
+      "overlay_file": "example_4_overlay.png"
+    }
+  ]
+}

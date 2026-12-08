@@ -1,5 +1,24 @@
 # Brain MRI 3D Visualization & Volume Measurement Web Service
 
+## CPU PyTorch 합성 ROI 분할 비교
+
+기존 NIfTI 로딩·슬라이스·임계값 마스크·오버레이를 재사용해 **2D 합성 ROI 분할**을 추가했습니다. 원본 볼륨 ID 단위로 분할하고, validation에서 선택한 기존 밝은 후보 임계값과 소형 U-Net을 같은 독립 test에서 비교합니다. 실제 환자·해부학적 뇌 영역·종양 진단 성능이 아닙니다.
+
+별도 Python 3.12 환경에서 CPU PyTorch 설치 후 실행합니다.
+
+```bash
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-segmentation.txt
+python -m segmentation.generate --out data/synthetic_segmentation --seed 42
+python -m segmentation.train --data data/synthetic_segmentation --out artifacts/synthetic_segmentation --epochs 40 --seed 42
+python -m segmentation.evaluate --data data/synthetic_segmentation --run artifacts/synthetic_segmentation
+python -m pytest -q
+```
+
+실측: test 12개 합성 볼륨·96슬라이스에서 macro-volume Dice/IoU는 기준선 **0.5368/0.4283**, U-Net **0.9687/0.9399**입니다. 13개 테스트가 통과했습니다.
+
+[데이터·분할·빈 마스크·집계·실측 지표·예시 그림](docs/synthetic_segmentation.md) · [학습 코드](segmentation/train.py) · [검증 선택](artifacts/synthetic_segmentation/selection.json) · [테스트](tests/test_segmentation.py)
+
 ## Screen Preview
 
 ### Login

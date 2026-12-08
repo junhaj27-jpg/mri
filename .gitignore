@@ -1,7 +1,10 @@
 .venv/
+.venv-segmentation/
 __pycache__/
 *.pyc
 .pytest_cache/
+.test-work/
+data/synthetic_segmentation/
 .streamlit/secrets.toml
 data/raw/*
 data/processed/*

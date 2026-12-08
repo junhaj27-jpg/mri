@@ -1,0 +1,155 @@
+{
+  "version": "synthetic-roi-unet2d-1.0.0",
+  "seed": 42,
+  "dataset_seed": 42,
+  "source": "Self-generated CC0 synthetic ellipsoid ROI volumes; no patient scans or anatomical labels",
+  "manifest_sha256": "ca52aad19c9d0c703b397ca339236a16c0e96261621f71fc95bea221826f8b1f",
+  "selection_role": "validation only; macro mean of per-volume Dice; test not loaded during training",
+  "normalization": "existing normalize_intensity, per-volume 1st/99.5th percentiles; no labels, no cross-volume fitting",
+  "splits": {
+    "train": [
+      "standard-15",
+      "standard-09",
+      "standard-14",
+      "standard-07",
+      "standard-12",
+      "standard-10",
+      "standard-06",
+      "standard-19",
+      "standard-03",
+      "standard-00",
+      "standard-16",
+      "standard-05",
+      "low_contrast-18",
+      "low_contrast-08",
+      "low_contrast-09",
+      "low_contrast-07",
+      "low_contrast-04",
+      "low_contrast-01",
+      "low_contrast-06",
+      "low_contrast-11",
+      "low_contrast-05",
+      "low_contrast-15",
+      "low_contrast-00",
+      "low_contrast-12",
+      "high_noise-12",
+      "high_noise-07",
+      "high_noise-06",
+      "high_noise-13",
+      "high_noise-08",
+      "high_noise-17",
+      "high_noise-05",
+      "high_noise-01",
+      "high_noise-10",
+      "high_noise-09",
+      "high_noise-19",
+      "high_noise-14"
+    ],
+    "validation": [
+      "standard-11",
+      "standard-18",
+      "standard-02",
+      "standard-04",
+      "low_contrast-19",
+      "low_contrast-02",
+      "low_contrast-14",
+      "low_contrast-16",
+      "high_noise-15",
+      "high_noise-18",
+      "high_noise-03",
+      "high_noise-11"
+    ],
+    "test": [
+      "standard-17",
+      "standard-01",
+      "standard-13",
+      "standard-08",
+      "low_contrast-10",
+      "low_contrast-03",
+      "low_contrast-13",
+      "low_contrast-17",
+      "high_noise-02",
+      "high_noise-00",
+      "high_noise-04",
+      "high_noise-16"
+    ]
+  },
+  "volumes": {
+    "train": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "slices": {
+    "train": 288,
+    "validation": 96,
+    "test": 96
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.12.14",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.4.2",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "baseline": {
+    "percentile": 90,
+    "validation_macro_volume_dice": 0.5973158848843503,
+    "candidates": [
+      {
+        "percentile": 70,
+        "validation_macro_volume_dice": 0.20942286236780472
+      },
+      {
+        "percentile": 80,
+        "validation_macro_volume_dice": 0.45167820426795585
+      },
+      {
+        "percentile": 85,
+        "validation_macro_volume_dice": 0.5667424345729846
+      },
+      {
+        "percentile": 90,
+        "validation_macro_volume_dice": 0.5973158848843503
+      },
+      {
+        "percentile": 92,
+        "validation_macro_volume_dice": 0.590791984571783
+      },
+      {
+        "percentile": 95,
+        "validation_macro_volume_dice": 0.48883888761443356
+      },
+      {
+        "percentile": 97,
+        "validation_macro_volume_dice": 0.2666828824707255
+      },
+      {
+        "percentile": 99,
+        "validation_macro_volume_dice": 0.014225191628198972
+      }
+    ],
+    "min_area_px": 8,
+    "selection_seconds": 1.0718370999675244
+  },
+  "unet": {
+    "checkpoint_epoch": 40,
+    "probability_threshold": 0.65,
+    "validation_macro_volume_dice": 0.9602001358289945,
+    "training_seconds": 140.69012739998288,
+    "epochs": 40,
+    "base_channels": 8,
+    "parameters": 29321,
+    "positive_weight": 15.0,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "loss": "BCEWithLogitsLoss(train-only positive weight) + soft Dice",
+    "probability_candidates": [
+      0.35,
+      0.5,
+      0.65
+    ],
+    "checkpoint_sha256": "77234df2a5939d6f8267ab6719f7b730f4f2e2032780a6e40bcc1ebb2e60359c"
+  }
+}

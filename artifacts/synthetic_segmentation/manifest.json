@@ -1,0 +1,564 @@
+{
+  "source": "Self-generated CC0 synthetic ellipsoid ROI volumes; no patient scans or anatomical labels",
+  "seed": 42,
+  "shape_zyx": [
+    8,
+    64,
+    64
+  ],
+  "spacing_zyx_mm": [
+    1.5,
+    1,
+    1
+  ],
+  "records": [
+    {
+      "volume_id": "standard-00",
+      "condition": "standard",
+      "image": "standard-00.nii.gz",
+      "mask": "standard-00_roi.nii.gz",
+      "image_sha256": "df96848a6ea6256d7ba2d85a2523f113fda26f885cba580ea340cc5fd32682dc",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "standard-01",
+      "condition": "standard",
+      "image": "standard-01.nii.gz",
+      "mask": "standard-01_roi.nii.gz",
+      "image_sha256": "8e1f406f457d28bfca5dbe18ffc7ba45a38e7cf8571a4dcb986c7d1125d67a3c",
+      "mask_sha256": "31bba3ffa1f547746539ac9d53b9f8d5b235f81d0deacb84930671b6bf82939f"
+    },
+    {
+      "volume_id": "standard-02",
+      "condition": "standard",
+      "image": "standard-02.nii.gz",
+      "mask": "standard-02_roi.nii.gz",
+      "image_sha256": "6f7e428c3891d8167366378261dda104095797eb3e03dcf15493e5ca2de41436",
+      "mask_sha256": "6c9f47a23658f54f1b6028df7dab40f618a5570994dc9be8496632f0494faad8"
+    },
+    {
+      "volume_id": "standard-03",
+      "condition": "standard",
+      "image": "standard-03.nii.gz",
+      "mask": "standard-03_roi.nii.gz",
+      "image_sha256": "e11059e70ac117e1314a56cfcd8f4059ef5e968312971d82346b713deeec6c07",
+      "mask_sha256": "3f8daba66b3eebae947d5b5670476f6fe99dd1f2197136ec44f161e5d1443c23"
+    },
+    {
+      "volume_id": "standard-04",
+      "condition": "standard",
+      "image": "standard-04.nii.gz",
+      "mask": "standard-04_roi.nii.gz",
+      "image_sha256": "8d9894faadfd0ddddcf3da5a68dc78537514d63afc5f55219b7865c02bce337b",
+      "mask_sha256": "d8cfa2d096d3d5b9f5be4f2cb42c2940fc47227c8d5c24db7d12861a6276b1b2"
+    },
+    {
+      "volume_id": "standard-05",
+      "condition": "standard",
+      "image": "standard-05.nii.gz",
+      "mask": "standard-05_roi.nii.gz",
+      "image_sha256": "1771f1a57ec1214365a7f33801408da93fce3382e803d9462132b65e7c03d053",
+      "mask_sha256": "ca4770f46ec7fef5da80953060adde70181778b800be93f6d1fb1be00a1ac6aa"
+    },
+    {
+      "volume_id": "standard-06",
+      "condition": "standard",
+      "image": "standard-06.nii.gz",
+      "mask": "standard-06_roi.nii.gz",
+      "image_sha256": "7eb990ddcc42c7893d5bdb03bcef0ad46d01ada6526aa30fd63d12402442b5c6",
+      "mask_sha256": "e89c55299d353ab74d0b6e2085959f9fbe3e1a26f530806e57edd5ca45f1578e"
+    },
+    {
+      "volume_id": "standard-07",
+      "condition": "standard",
+      "image": "standard-07.nii.gz",
+      "mask": "standard-07_roi.nii.gz",
+      "image_sha256": "144e2c7d759c03c48ddbdb16654bb3e8466c5d7c55a7ca6cd7973abbf293a988",
+      "mask_sha256": "d7c7acef7396ac26c40247386c7362180e9c0c5cd12554efd36715c6969f9568"
+    },
+    {
+      "volume_id": "standard-08",
+      "condition": "standard",
+      "image": "standard-08.nii.gz",
+      "mask": "standard-08_roi.nii.gz",
+      "image_sha256": "b6dbe3d1288deff1fe9a322e9b1a2644eee40ffa623860608ff307e0d0b90a1e",
+      "mask_sha256": "670072dc7250f34bc9aba33d6c699a5868267dd4997b631894cfcaac1fe1b682"
+    },
+    {
+      "volume_id": "standard-09",
+      "condition": "standard",
+      "image": "standard-09.nii.gz",
+      "mask": "standard-09_roi.nii.gz",
+      "image_sha256": "cb5662d257b2c888336bbf7d3fe0da30aac8ebd324332561f6e0b876f924ca0b",
+      "mask_sha256": "ae6adc78446a7970658001140c42a07cdfbb30c2e4107e20a2555477df3bde4d"
+    },
+    {
+      "volume_id": "standard-10",
+      "condition": "standard",
+      "image": "standard-10.nii.gz",
+      "mask": "standard-10_roi.nii.gz",
+      "image_sha256": "62e0d64673767647b77d220578bcf1c458d1e51dea3942a69f172cfb54383c6e",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "standard-11",
+      "condition": "standard",
+      "image": "standard-11.nii.gz",
+      "mask": "standard-11_roi.nii.gz",
+      "image_sha256": "5883290a57ef491b98253866cffe2b5fa968dbdfefa2b12fcb860e7f38f35505",
+      "mask_sha256": "cf694fe0a5d975717e167ab47bd0fbf16c34556346afec3038569eaa034e9ba0"
+    },
+    {
+      "volume_id": "standard-12",
+      "condition": "standard",
+      "image": "standard-12.nii.gz",
+      "mask": "standard-12_roi.nii.gz",
+      "image_sha256": "0964a525404e29b9b8e4490628cbbd25fe79e3821c710f41c207ddf42557c468",
+      "mask_sha256": "0bd85eac0485ff0aa65d913bc75cc36f9ec59e01d84421c94a24751610e44fc6"
+    },
+    {
+      "volume_id": "standard-13",
+      "condition": "standard",
+      "image": "standard-13.nii.gz",
+      "mask": "standard-13_roi.nii.gz",
+      "image_sha256": "d232b73a92262caf5cb4168018be1cef4d6bbb0970cf79a2f152a62f2cc18c2b",
+      "mask_sha256": "9d3460e997710e2b7e8f840b2f6e986584397a158f44d255db21726282f2aac8"
+    },
+    {
+      "volume_id": "standard-14",
+      "condition": "standard",
+      "image": "standard-14.nii.gz",
+      "mask": "standard-14_roi.nii.gz",
+      "image_sha256": "72e295e745d5c103e9d2167001afbdcfc40b10955da2e17f01f0793c8ea79ee3",
+      "mask_sha256": "0e5862d84dae8ab19982733850e095a63d02ef7c0dfe8c94c1201373fad8d8d1"
+    },
+    {
+      "volume_id": "standard-15",
+      "condition": "standard",
+      "image": "standard-15.nii.gz",
+      "mask": "standard-15_roi.nii.gz",
+      "image_sha256": "dbf149f571e372ebb4bf799b95eb1d30930d508579a6c3139d44d2f6d33e58a2",
+      "mask_sha256": "426b72ff93ce5c621475bf6035c49f0467f031d9c66acf5fc1fda6aa2a60150a"
+    },
+    {
+      "volume_id": "standard-16",
+      "condition": "standard",
+      "image": "standard-16.nii.gz",
+      "mask": "standard-16_roi.nii.gz",
+      "image_sha256": "caf80c242489d80cd77b72bd17b606a525f3b842b2bcce9af35af4ae30e259a7",
+      "mask_sha256": "5d16d8b1a75d6d43e95b2e62677f5d97cb71cca4bd49f64701e5430c448b22f4"
+    },
+    {
+      "volume_id": "standard-17",
+      "condition": "standard",
+      "image": "standard-17.nii.gz",
+      "mask": "standard-17_roi.nii.gz",
+      "image_sha256": "92b64a74e41a1b7ce3cbd79508e7b142461f2e9365c3b2f089b6bf8e453c689a",
+      "mask_sha256": "183f70d73175e747c31c7a4cdb99187c40affacb6973b200e5c1f22d1ea32880"
+    },
+    {
+      "volume_id": "standard-18",
+      "condition": "standard",
+      "image": "standard-18.nii.gz",
+      "mask": "standard-18_roi.nii.gz",
+      "image_sha256": "98efb53179a4a043d42eb6b2960895624d922fcdda5e8d23b7bd5bf7e0ade098",
+      "mask_sha256": "683765f97d6fabc1810d996700f88a142a065df9097ba8a02467a79200d2664b"
+    },
+    {
+      "volume_id": "standard-19",
+      "condition": "standard",
+      "image": "standard-19.nii.gz",
+      "mask": "standard-19_roi.nii.gz",
+      "image_sha256": "e05077c624bf98c84231f8bc43ae4b554c195617aa233c763d812124331180e4",
+      "mask_sha256": "909f955df839b39f09f933eaf3fa3a67332e9d07dc8296f563824bbd7b9b2f73"
+    },
+    {
+      "volume_id": "low_contrast-00",
+      "condition": "low_contrast",
+      "image": "low_contrast-00.nii.gz",
+      "mask": "low_contrast-00_roi.nii.gz",
+      "image_sha256": "983b6c6210f59f1464d164e48774c7f9d89eca420c032e5a54b4c6dcb5ca28f8",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "low_contrast-01",
+      "condition": "low_contrast",
+      "image": "low_contrast-01.nii.gz",
+      "mask": "low_contrast-01_roi.nii.gz",
+      "image_sha256": "f3f1bc5e6983c2d4be53e5d249163e63f8bcc9a833c3f5d83973415b2368f8f4",
+      "mask_sha256": "745fc382552c3fd779e07aeacdf3b40c2e87429c50248c33e886cadd9608c0f0"
+    },
+    {
+      "volume_id": "low_contrast-02",
+      "condition": "low_contrast",
+      "image": "low_contrast-02.nii.gz",
+      "mask": "low_contrast-02_roi.nii.gz",
+      "image_sha256": "6f6f62a855b5404526582ca2561f3902cecb75d9fc8e73d0fdc6c3f2a4f0430f",
+      "mask_sha256": "0903dd266423167406cc14e6ddcc5f8505a10d15f8dfd291ab7d7029251d33db"
+    },
+    {
+      "volume_id": "low_contrast-03",
+      "condition": "low_contrast",
+      "image": "low_contrast-03.nii.gz",
+      "mask": "low_contrast-03_roi.nii.gz",
+      "image_sha256": "f7a22757b731ad58bd2612ee526e46d859c36d33826ae79ded1f0ee321553684",
+      "mask_sha256": "3615f6fb0afd2d54e592717f56b294489ba470f00363a22448f8c3dd20479025"
+    },
+    {
+      "volume_id": "low_contrast-04",
+      "condition": "low_contrast",
+      "image": "low_contrast-04.nii.gz",
+      "mask": "low_contrast-04_roi.nii.gz",
+      "image_sha256": "09edbe0f4137d5c57da618f5a401d23df3c0fa54c7acecc28a916c7e56dcc6a4",
+      "mask_sha256": "85b80a88d7ef309ab854de14b71381f5f02221ef27bb12106b7718636e4f690b"
+    },
+    {
+      "volume_id": "low_contrast-05",
+      "condition": "low_contrast",
+      "image": "low_contrast-05.nii.gz",
+      "mask": "low_contrast-05_roi.nii.gz",
+      "image_sha256": "cbe43d91a5939f634ebea28b344989e5a90d8e6645abd6e195d9ec84786968cb",
+      "mask_sha256": "7fa7f920b6157cfc6184458f2c574192bd2f8164eb75867a452fa235c5f271cc"
+    },
+    {
+      "volume_id": "low_contrast-06",
+      "condition": "low_contrast",
+      "image": "low_contrast-06.nii.gz",
+      "mask": "low_contrast-06_roi.nii.gz",
+      "image_sha256": "f8daf6d7b52050cdd909ada435794c4529b8bd13eb9923866c895961d458b6a1",
+      "mask_sha256": "36ddcf56ac3a0218157762534a5791ff70413c499b6704d5a82a8c5bb7c24d1b"
+    },
+    {
+      "volume_id": "low_contrast-07",
+      "condition": "low_contrast",
+      "image": "low_contrast-07.nii.gz",
+      "mask": "low_contrast-07_roi.nii.gz",
+      "image_sha256": "3b7de777a7ac94298c193be71da333e09573b7644090c049f3cf52a1a0978f8b",
+      "mask_sha256": "bcb415763873ea775c9beb23d4786f8a851ab1df715d15146e8e8a61f28b2fd3"
+    },
+    {
+      "volume_id": "low_contrast-08",
+      "condition": "low_contrast",
+      "image": "low_contrast-08.nii.gz",
+      "mask": "low_contrast-08_roi.nii.gz",
+      "image_sha256": "e053ad5eb0886c0b0b4534d4739d4716f97762de796be8c6037db990b24aa7f9",
+      "mask_sha256": "68352b4ad1f3146779f3b21e0e0b01bac716953d4c718a730eee1333761eae87"
+    },
+    {
+      "volume_id": "low_contrast-09",
+      "condition": "low_contrast",
+      "image": "low_contrast-09.nii.gz",
+      "mask": "low_contrast-09_roi.nii.gz",
+      "image_sha256": "570fa0e43386f163407c896137932716d9817230101d2df3f55b6d4774eb9973",
+      "mask_sha256": "6e2891e301db0673e7c967875cd430a6f1f3ec7db4b5eae84bfb1e5499727ff4"
+    },
+    {
+      "volume_id": "low_contrast-10",
+      "condition": "low_contrast",
+      "image": "low_contrast-10.nii.gz",
+      "mask": "low_contrast-10_roi.nii.gz",
+      "image_sha256": "794f24184ecc66a6de79140a3bc2c111be35218fd75b5e3f37d20a0d4cca28fa",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "low_contrast-11",
+      "condition": "low_contrast",
+      "image": "low_contrast-11.nii.gz",
+      "mask": "low_contrast-11_roi.nii.gz",
+      "image_sha256": "6c70dc5312ea50926e374de09d7f0d0e5d5445db5997a8e318f94e00b9042425",
+      "mask_sha256": "00787892602a22b137676d62f3e2bf9cbfb4cd01c431ba62b95fdf5079df2fc5"
+    },
+    {
+      "volume_id": "low_contrast-12",
+      "condition": "low_contrast",
+      "image": "low_contrast-12.nii.gz",
+      "mask": "low_contrast-12_roi.nii.gz",
+      "image_sha256": "282bb21e6c8520af59c9da63e1d1570322950fd97cc4d69ac155f7fd382680a3",
+      "mask_sha256": "ec23f394adec8645e80bd574688ccaa9c9f492945edc1644c79452486a402174"
+    },
+    {
+      "volume_id": "low_contrast-13",
+      "condition": "low_contrast",
+      "image": "low_contrast-13.nii.gz",
+      "mask": "low_contrast-13_roi.nii.gz",
+      "image_sha256": "0855e4a1c5f789dc708fc09faa5c2ab5a1a3c22717d9987d4a68705bee9cbd46",
+      "mask_sha256": "59e2b2df111d9a64c20530223fac7d54bed5e2348c4a07b3e15d37d8cf698a7e"
+    },
+    {
+      "volume_id": "low_contrast-14",
+      "condition": "low_contrast",
+      "image": "low_contrast-14.nii.gz",
+      "mask": "low_contrast-14_roi.nii.gz",
+      "image_sha256": "8995fadd6dac6fd4e5e25f5028538f3dd24f6de0f09b69c26c045975614a66cb",
+      "mask_sha256": "ff4e7e62ca5e143f9d7677efef6da98d8ba757b78fe5cac7007d3b1c004da46e"
+    },
+    {
+      "volume_id": "low_contrast-15",
+      "condition": "low_contrast",
+      "image": "low_contrast-15.nii.gz",
+      "mask": "low_contrast-15_roi.nii.gz",
+      "image_sha256": "a3d4110d26ad76b7c4aa444d7eab48bbbe704160a45dd4f927afd1ca718c0cdb",
+      "mask_sha256": "d37bc52b5ba41a8442d08f274c812b2f45f13370d99963a21ef7019d5b699f61"
+    },
+    {
+      "volume_id": "low_contrast-16",
+      "condition": "low_contrast",
+      "image": "low_contrast-16.nii.gz",
+      "mask": "low_contrast-16_roi.nii.gz",
+      "image_sha256": "10740d425edfa21af73c5aab6b44e207e000d1dd8cf727a0d84f61006208efd9",
+      "mask_sha256": "dc650d7832111d792f9ed71dc63772635451ec99c23e752eda49c9f0ca2dc0b0"
+    },
+    {
+      "volume_id": "low_contrast-17",
+      "condition": "low_contrast",
+      "image": "low_contrast-17.nii.gz",
+      "mask": "low_contrast-17_roi.nii.gz",
+      "image_sha256": "a0d76ef6adf58671d03dfe3195f24869b0a70fc8ec771e562c5c0a104504bdaf",
+      "mask_sha256": "c0ed73a6719541cb8a805559468d54c270de8df46fbe7eb5798f95aad6fc612f"
+    },
+    {
+      "volume_id": "low_contrast-18",
+      "condition": "low_contrast",
+      "image": "low_contrast-18.nii.gz",
+      "mask": "low_contrast-18_roi.nii.gz",
+      "image_sha256": "e1b4f2af9f873708e3406e07ae363c9914850c7df7ebd9f03997364053623e38",
+      "mask_sha256": "159a55f3d6e9c19d27d0f6c9aee5cf531b3718c5bfb003363d71a519824f34e6"
+    },
+    {
+      "volume_id": "low_contrast-19",
+      "condition": "low_contrast",
+      "image": "low_contrast-19.nii.gz",
+      "mask": "low_contrast-19_roi.nii.gz",
+      "image_sha256": "dd9344a94099d78cc6505cf54a7812e038efb3bf4678987966d10bf2b54d25f8",
+      "mask_sha256": "f07c8eb5b60f643dc76c8f02140509f4d83914deaecb0d98dabed59eba6d2cc6"
+    },
+    {
+      "volume_id": "high_noise-00",
+      "condition": "high_noise",
+      "image": "high_noise-00.nii.gz",
+      "mask": "high_noise-00_roi.nii.gz",
+      "image_sha256": "0ade97c759aaa59fdfded5b6e0d6a3c3c0d598b6eb9e1a06f79e818b33d0f8b3",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "high_noise-01",
+      "condition": "high_noise",
+      "image": "high_noise-01.nii.gz",
+      "mask": "high_noise-01_roi.nii.gz",
+      "image_sha256": "15663b4ffd6b46b3b27d386351f70d93f44ac94d03b7336e780eac433cdb249f",
+      "mask_sha256": "0b155e3b3a8686059c36ad41a339ef29b102934dd1112c69574c453c4fe5fe37"
+    },
+    {
+      "volume_id": "high_noise-02",
+      "condition": "high_noise",
+      "image": "high_noise-02.nii.gz",
+      "mask": "high_noise-02_roi.nii.gz",
+      "image_sha256": "fb5cb650870bfd3e6166f4d1c3fded936f34e3e62fee113042e403a29542c8a4",
+      "mask_sha256": "894972f83d2c575dacbcbc380316bca1c9394bd0ea07e9fee291a44bdf0e2db1"
+    },
+    {
+      "volume_id": "high_noise-03",
+      "condition": "high_noise",
+      "image": "high_noise-03.nii.gz",
+      "mask": "high_noise-03_roi.nii.gz",
+      "image_sha256": "a61ec014cc7ed873eec1770129354861c9ae3365727a9c852a404d221ac9a4e7",
+      "mask_sha256": "128d124fa4e8a972d292aad18009ce0d7c78e0e7db953c0dfd065792542fd7a8"
+    },
+    {
+      "volume_id": "high_noise-04",
+      "condition": "high_noise",
+      "image": "high_noise-04.nii.gz",
+      "mask": "high_noise-04_roi.nii.gz",
+      "image_sha256": "a70e8aad78ffa4e732e740b74c0b5c53d9ebe00aec4a221886812f8b03e31a31",
+      "mask_sha256": "9baf5181f8557a840e9d916d06a7e7293c43ff13f5608c2e4eec17ff748c1ab4"
+    },
+    {
+      "volume_id": "high_noise-05",
+      "condition": "high_noise",
+      "image": "high_noise-05.nii.gz",
+      "mask": "high_noise-05_roi.nii.gz",
+      "image_sha256": "b2b432f9adf3376897e24694488400a92d0dfe6ea0def6d376df9978f214da29",
+      "mask_sha256": "db2667851ff65f60126e8d8dca1085ea2a88681eb60299064bbbb47bf77db926"
+    },
+    {
+      "volume_id": "high_noise-06",
+      "condition": "high_noise",
+      "image": "high_noise-06.nii.gz",
+      "mask": "high_noise-06_roi.nii.gz",
+      "image_sha256": "36c654b2512d79fa9f4198cf80ce034e7330ac3a8d3357587cf028b1f2ac1d21",
+      "mask_sha256": "36ecd8a246610fef396705bc1ee471b3600238b88d97f4b869b757adf550e392"
+    },
+    {
+      "volume_id": "high_noise-07",
+      "condition": "high_noise",
+      "image": "high_noise-07.nii.gz",
+      "mask": "high_noise-07_roi.nii.gz",
+      "image_sha256": "47f88c6d80991500ae8ecebdefc5a0bc6e95ddc4d6a91c6dfd6556c7b6a01436",
+      "mask_sha256": "a1b9c34c131b8c32a2137b52b6a9bc0853dbdc24df1bcc54dd71382fb4799627"
+    },
+    {
+      "volume_id": "high_noise-08",
+      "condition": "high_noise",
+      "image": "high_noise-08.nii.gz",
+      "mask": "high_noise-08_roi.nii.gz",
+      "image_sha256": "5d6db50407a29bf5006fa4f2d92295f1026db138c23cab98d5405eda415c9ce4",
+      "mask_sha256": "46e586be575865c9a61ed574919a5d15808e4e763a985534e34f2c2a3fe9c07d"
+    },
+    {
+      "volume_id": "high_noise-09",
+      "condition": "high_noise",
+      "image": "high_noise-09.nii.gz",
+      "mask": "high_noise-09_roi.nii.gz",
+      "image_sha256": "1a998e81de2aa4a2c70444b1267c674e174b79e3706c6f1f7f90be3ea96ce212",
+      "mask_sha256": "29dfeb67d9c7768c447b9dee19300185b7e433532ef63ff7999ae7f223422739"
+    },
+    {
+      "volume_id": "high_noise-10",
+      "condition": "high_noise",
+      "image": "high_noise-10.nii.gz",
+      "mask": "high_noise-10_roi.nii.gz",
+      "image_sha256": "bf13b61344668ee6f4743dc20268409d29ed1f0673c6006a150deb1fb4700fe8",
+      "mask_sha256": "26328e8e6fd5eb15f6d0b4f59ed7801c4243fe5492bf198c4f038e613b199aaa"
+    },
+    {
+      "volume_id": "high_noise-11",
+      "condition": "high_noise",
+      "image": "high_noise-11.nii.gz",
+      "mask": "high_noise-11_roi.nii.gz",
+      "image_sha256": "e5a97e8f1e34ad8565ad5bf236de6434fbeb2f0a7612d7b386c78377d9af3308",
+      "mask_sha256": "4e1048eacdd9a50e3663df57035ffc17bacab79992a73801b5ff103fdfb4f49d"
+    },
+    {
+      "volume_id": "high_noise-12",
+      "condition": "high_noise",
+      "image": "high_noise-12.nii.gz",
+      "mask": "high_noise-12_roi.nii.gz",
+      "image_sha256": "9db0ab1b95f6c64aca78b9d3c04d68427693090f1f3a5b0f93622c495d44649b",
+      "mask_sha256": "9f3b9f1db0c4f6f2b4cf415ab1b5b782118242666cd08d20bd9f1b89dfc415ea"
+    },
+    {
+      "volume_id": "high_noise-13",
+      "condition": "high_noise",
+      "image": "high_noise-13.nii.gz",
+      "mask": "high_noise-13_roi.nii.gz",
+      "image_sha256": "330c6618068dd123c978ab2eaa6bbb0cb10fc1d1fbd6abe981c41b8fbf36e69e",
+      "mask_sha256": "ab89405c159189d794b2bb1fdbf5129acceb6cf5c46a629f2c0762267e31917e"
+    },
+    {
+      "volume_id": "high_noise-14",
+      "condition": "high_noise",
+      "image": "high_noise-14.nii.gz",
+      "mask": "high_noise-14_roi.nii.gz",
+      "image_sha256": "376ceeea39e494d6dce08bb1446409e5a6dd445cfe82ac084f5844e5d9b61073",
+      "mask_sha256": "f4d02f8da9ce3cf826b2c56ab01c19ae085ee50f509f425544e96a9f3f28539f"
+    },
+    {
+      "volume_id": "high_noise-15",
+      "condition": "high_noise",
+      "image": "high_noise-15.nii.gz",
+      "mask": "high_noise-15_roi.nii.gz",
+      "image_sha256": "10be6352f7790e93e99c09f305dd306cf0e39361b5a29a00c49223b3ee9028fb",
+      "mask_sha256": "b8b2f3689bcb59d8c7b781e8fe7f64bc20aaadbe7ef3338b08dbcf8a53f5225e"
+    },
+    {
+      "volume_id": "high_noise-16",
+      "condition": "high_noise",
+      "image": "high_noise-16.nii.gz",
+      "mask": "high_noise-16_roi.nii.gz",
+      "image_sha256": "040d9c03b66a4ffe99eace459d496c84404a753a0d847881bbf0991b23832e7d",
+      "mask_sha256": "a059add6ff68780cb18fa94aa26a913588290ad5ca48401bfa633b778375e51a"
+    },
+    {
+      "volume_id": "high_noise-17",
+      "condition": "high_noise",
+      "image": "high_noise-17.nii.gz",
+      "mask": "high_noise-17_roi.nii.gz",
+      "image_sha256": "c1787c5a6ccaddbfd54c908edfd087e39cbd605a1c0b2477cd68dbc1b6614efb",
+      "mask_sha256": "3543d006a3a496a557e4c136f926f3bb3e6eb24661b5a01b8d7ffe3e3da4e439"
+    },
+    {
+      "volume_id": "high_noise-18",
+      "condition": "high_noise",
+      "image": "high_noise-18.nii.gz",
+      "mask": "high_noise-18_roi.nii.gz",
+      "image_sha256": "2167d18c6de6cd94176b9cbb89a6ec89ca0b9e3edf40c73624bccff5d16c79ef",
+      "mask_sha256": "f70d2b63b79c2e141a4cf783580c9329e896aaf91c941f472e1e747902a55220"
+    },
+    {
+      "volume_id": "high_noise-19",
+      "condition": "high_noise",
+      "image": "high_noise-19.nii.gz",
+      "mask": "high_noise-19_roi.nii.gz",
+      "image_sha256": "cf58f9946cded4653b94284bb60586de0031b1e07a027c3f7949e9472f3e1b81",
+      "mask_sha256": "91675fa1db0383b8c92a16042b3f8af0b2e77119f322481d6e31b0cec44f50b0"
+    }
+  ],
+  "splits": {
+    "train": [
+      "standard-15",
+      "standard-09",
+      "standard-14",
+      "standard-07",
+      "standard-12",
+      "standard-10",
+      "standard-06",
+      "standard-19",
+      "standard-03",
+      "standard-00",
+      "standard-16",
+      "standard-05",
+      "low_contrast-18",
+      "low_contrast-08",
+      "low_contrast-09",
+      "low_contrast-07",
+      "low_contrast-04",
+      "low_contrast-01",
+      "low_contrast-06",
+      "low_contrast-11",
+      "low_contrast-05",
+      "low_contrast-15",
+      "low_contrast-00",
+      "low_contrast-12",
+      "high_noise-12",
+      "high_noise-07",
+      "high_noise-06",
+      "high_noise-13",
+      "high_noise-08",
+      "high_noise-17",
+      "high_noise-05",
+      "high_noise-01",
+      "high_noise-10",
+      "high_noise-09",
+      "high_noise-19",
+      "high_noise-14"
+    ],
+    "validation": [
+      "standard-11",
+      "standard-18",
+      "standard-02",
+      "standard-04",
+      "low_contrast-19",
+      "low_contrast-02",
+      "low_contrast-14",
+      "low_contrast-16",
+      "high_noise-15",
+      "high_noise-18",
+      "high_noise-03",
+      "high_noise-11"
+    ],
+    "test": [
+      "standard-17",
+      "standard-01",
+      "standard-13",
+      "standard-08",
+      "low_contrast-10",
+      "low_contrast-03",
+      "low_contrast-13",
+      "low_contrast-17",
+      "high_noise-02",
+      "high_noise-00",
+      "high_noise-04",
+      "high_noise-16"
+    ]
+  }
+}
