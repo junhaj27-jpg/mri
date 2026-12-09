@@ -1,0 +1,173 @@
+{
+  "transport": "real HTTP to local uvicorn; not browser",
+  "base_url": "http://127.0.0.1:8002",
+  "release_ids": [
+    1,
+    2
+  ],
+  "original_run_id": 2,
+  "ticket_id": 1,
+  "retest_run_id": 6,
+  "first_approval_id": 2,
+  "latest_approval_id": 3,
+  "reviews_preserved": 3,
+  "v1_unchanged": true,
+  "csv_bom": true,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/releases",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/requirements/REQ-001",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/requirements/REQ-002",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/requirements/REQ-003",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/requirements/REQ-004",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/requirements/REQ-005",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/releases",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/1/batches",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/runs/2",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/releases/1/tickets",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/releases/1/tickets",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1/retests",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1/retests",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/1/clone",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/batches",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/1",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/batches",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/releases/2/reviews",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/runs/2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/releases/2/export",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/releases/1/export",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/releases/2/export?format=csv",
+      "status": 200
+    }
+  ]
+}

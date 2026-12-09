@@ -1,0 +1,6 @@
+﻿requirement_id,test_case_id,test_case_version,revision_id,run_id,target_version,original_run_id,executed_at,verdict,system_error,step,field,expected,actual,passed
+REQ-002,1,1,1,2,v2,1,2026-12-07T02:16:06.393786+00:00,PASS,,1,http_status,201,201,True
+REQ-002,1,1,1,2,v2,1,2026-12-07T02:16:06.393786+00:00,PASS,,1,name,QA 장비,QA 장비,True
+REQ-002,1,1,1,2,v2,1,2026-12-07T02:16:06.393786+00:00,PASS,,1,serial_number,QA-001,QA-001,True
+REQ-002,1,1,1,2,v2,1,2026-12-07T02:16:06.393786+00:00,PASS,,2,http_status,409,409,True
+REQ-002,1,1,1,2,v2,1,2026-12-07T02:16:06.393786+00:00,PASS,,2,detail,동일 일련번호가 이미 등록되어 있습니다,동일 일련번호가 이미 등록되어 있습니다,True

@@ -1,0 +1,80 @@
+{
+  "requirement_id": "REQ-002",
+  "test_case_id": 1,
+  "revision_id": 1,
+  "test_case_version": 1,
+  "run_id": 2,
+  "target_version": "v2",
+  "original_run_id": 1,
+  "executed_at": "2026-12-07T02:16:06.393786+00:00",
+  "verdict": "PASS",
+  "scenario": {
+    "title": "같은 일련번호는 중복 등록할 수 없다",
+    "steps": [
+      {
+        "action": "register",
+        "input": {
+          "name": "QA 장비",
+          "serial_number": "QA-001"
+        },
+        "expected_status": 201,
+        "expected_json": {
+          "name": "QA 장비",
+          "serial_number": "QA-001"
+        }
+      },
+      {
+        "action": "register",
+        "input": {
+          "name": "QA 장비",
+          "serial_number": "QA-001"
+        },
+        "expected_status": 409,
+        "expected_json": {
+          "detail": "동일 일련번호가 이미 등록되어 있습니다"
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "step": 1,
+      "field": "http_status",
+      "expected": 201,
+      "actual": 201,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "field": "name",
+      "expected": "QA 장비",
+      "actual": "QA 장비",
+      "present": true,
+      "passed": true
+    },
+    {
+      "step": 1,
+      "field": "serial_number",
+      "expected": "QA-001",
+      "actual": "QA-001",
+      "present": true,
+      "passed": true
+    },
+    {
+      "step": 2,
+      "field": "http_status",
+      "expected": 409,
+      "actual": 409,
+      "passed": true
+    },
+    {
+      "step": 2,
+      "field": "detail",
+      "expected": "동일 일련번호가 이미 등록되어 있습니다",
+      "actual": "동일 일련번호가 이미 등록되어 있습니다",
+      "present": true,
+      "passed": true
+    }
+  ],
+  "system_error": null
+}

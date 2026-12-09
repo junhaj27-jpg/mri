@@ -1,0 +1,164 @@
+{
+  "id": 2,
+  "name": "변경 요구사항 검증",
+  "target": "v2",
+  "parent_id": null,
+  "created_at": "2026-12-09T03:58:25.212596+00:00",
+  "plan": {
+    "id": 2,
+    "release_id": 2,
+    "revision_ids": [
+      2
+    ],
+    "frozen_at": "2026-12-09T03:58:25.214577+00:00",
+    "items": [
+      {
+        "id": 2,
+        "plan_id": 2,
+        "requirement_id": "REQ-002",
+        "requirement_version_id": 6,
+        "revision_id": 2,
+        "track_id": 1,
+        "scenario_link_id": 2,
+        "change_review_id": 1,
+        "requirement_snapshot": {
+          "id": 6,
+          "requirement_id": "REQ-002",
+          "version": 2,
+          "title": "일련번호 중복 등록 오류 코드",
+          "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+          "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+          "actor": "engineer",
+          "created_at": "2026-12-09T03:58:25.088317+00:00",
+          "origin": "change"
+        },
+        "requirement_version_label": "v2",
+        "scenario_version_id": 2,
+        "scenario_id": 1
+      }
+    ]
+  },
+  "lineage_release_ids": [
+    2
+  ],
+  "batches": [
+    {
+      "id": 2,
+      "plan_id": 2,
+      "started_at": "2026-12-09T03:58:25.226772+00:00",
+      "finished_at": "2026-12-09T03:58:25.250443+00:00",
+      "verdict": "FAIL",
+      "runs": [
+        {
+          "requirement_version_id": 6,
+          "requirement_version_label": "v2",
+          "requirement_snapshot": {
+            "id": 6,
+            "requirement_id": "REQ-002",
+            "version": 2,
+            "title": "일련번호 중복 등록 오류 코드",
+            "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+            "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+            "actor": "engineer",
+            "created_at": "2026-12-09T03:58:25.088317+00:00",
+            "origin": "change"
+          },
+          "scenario_version_id": 2,
+          "scenario_id": 1,
+          "scenario_link_id": 2,
+          "change_review_id": 1,
+          "requirement_id": "REQ-002",
+          "test_case_id": 1,
+          "revision_id": 2,
+          "test_case_version": 2,
+          "run_id": 2,
+          "target_version": "v2",
+          "original_run_id": null,
+          "executed_at": "2026-12-09T03:58:25.245316+00:00",
+          "verdict": "FAIL",
+          "scenario": {
+            "title": "같은 일련번호는 중복 등록할 수 없다",
+            "steps": [
+              {
+                "action": "register",
+                "input": {
+                  "name": "QA 장비",
+                  "serial_number": "QA-001"
+                },
+                "expected_status": 201,
+                "expected_json": {
+                  "name": "QA 장비",
+                  "serial_number": "QA-001"
+                }
+              },
+              {
+                "action": "register",
+                "input": {
+                  "name": "QA 장비",
+                  "serial_number": "QA-001"
+                },
+                "expected_status": 409,
+                "expected_json": {
+                  "detail": "동일 일련번호가 이미 등록되어 있습니다",
+                  "code": "DUPLICATE_SERIAL"
+                }
+              }
+            ]
+          },
+          "checks": [
+            {
+              "step": 1,
+              "field": "http_status",
+              "expected": 201,
+              "actual": 201,
+              "passed": true
+            },
+            {
+              "step": 1,
+              "field": "name",
+              "expected": "QA 장비",
+              "actual": "QA 장비",
+              "present": true,
+              "passed": true
+            },
+            {
+              "step": 1,
+              "field": "serial_number",
+              "expected": "QA-001",
+              "actual": "QA-001",
+              "present": true,
+              "passed": true
+            },
+            {
+              "step": 2,
+              "field": "http_status",
+              "expected": 409,
+              "actual": 409,
+              "passed": true
+            },
+            {
+              "step": 2,
+              "field": "detail",
+              "expected": "동일 일련번호가 이미 등록되어 있습니다",
+              "actual": "동일 일련번호가 이미 등록되어 있습니다",
+              "present": true,
+              "passed": true
+            },
+            {
+              "step": 2,
+              "field": "code",
+              "expected": "DUPLICATE_SERIAL",
+              "actual": null,
+              "present": false,
+              "passed": false
+            }
+          ],
+          "system_error": null
+        }
+      ]
+    }
+  ],
+  "tickets": [],
+  "automatic_verdict": "FAIL",
+  "reviews": []
+}

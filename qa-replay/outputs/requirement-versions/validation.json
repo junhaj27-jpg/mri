@@ -1,0 +1,377 @@
+{
+  "date_kst": "2026-12-09",
+  "changed_files": [
+    "README.md",
+    "backend/main.py",
+    "backend/schemas.py",
+    "backend/workflow.py",
+    "backend/versioning.py",
+    "backend/migrations/__init__.py",
+    "backend/migrations/v002_requirement_versions.py",
+    "frontend/src/main.tsx",
+    "frontend/src/ReleaseWorkspace.tsx",
+    "frontend/src/RequirementVersions.tsx",
+    "tests/test_replay.py",
+    "tests/test_release_actions.py",
+    "tests/test_requirement_versions.py",
+    "tools/requirement_version_demo.py",
+    "docs/requirement-versions.md"
+  ],
+  "baseline_tests": 20,
+  "tests": {
+    "passed": 29,
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider"
+  },
+  "frontend": {
+    "typescript": "passed",
+    "portable_build": "passed",
+    "standard_vite_build": "failed: esbuild spawn EPERM",
+    "http_html_assets": 200
+  },
+  "browser": {
+    "verified": false,
+    "error": "failed to write kernel assets: path not found (os error 3)"
+  },
+  "git": {
+    "repository": false,
+    "status": "not a git repository",
+    "diff_check": "unavailable; no-index whitespace checks passed for all changed files"
+  },
+  "relative_links": {
+    "checked": 31,
+    "broken": 0
+  },
+  "http_demo": {
+    "transport": "real HTTP to uvicorn",
+    "url": "http://127.0.0.1:8003",
+    "old_requirement_version_id": 2,
+    "new_requirement_version_id": 6,
+    "old_scenario_version_id": 1,
+    "new_scenario_version_id": 2,
+    "change_review_id": 1,
+    "release_ids": [
+      1,
+      2,
+      3
+    ],
+    "original_run_id": 1,
+    "missing_code_run_id": 2,
+    "retest_run_id": 3,
+    "final_run_id": 4,
+    "ticket_id": 1,
+    "release_review_id": 1,
+    "held_before_review": {
+      "verdict": "검증 보류",
+      "reasons": [
+        "REQ-002 v2: 재검토 필요 항목이 남아 있습니다",
+        "REQ-002 / 기본 시나리오: 승인된 시나리오 연결이 없습니다"
+      ],
+      "requirement_versions": [
+        {
+          "id": 6,
+          "requirement_id": "REQ-002",
+          "version": 2,
+          "title": "일련번호 중복 등록 오류 코드",
+          "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+          "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+          "actor": "engineer",
+          "created_at": "2026-12-09T03:58:25.088317+00:00",
+          "origin": "change"
+        }
+      ],
+      "items": []
+    },
+    "v2_code_check": {
+      "step": 2,
+      "field": "code",
+      "expected": "DUPLICATE_SERIAL",
+      "actual": null,
+      "present": false,
+      "passed": false
+    },
+    "v3_code_check": {
+      "step": 2,
+      "field": "code",
+      "expected": "DUPLICATE_SERIAL",
+      "actual": "DUPLICATE_SERIAL",
+      "present": true,
+      "passed": true
+    },
+    "previous_release_unchanged": true,
+    "csv_bom": true,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/releases",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/generate",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/revisions/1/approve",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-002/versions",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/1/batches",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/releases/1/export",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/versions",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-002/change-impacts",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases/preflight",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/revisions/1/runs",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/revisions?scenario_id=1",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/versions/6/reviews",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/revisions/2/approve",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/versions/6/reviews",
+        "status": 403
+      },
+      {
+        "method": "POST",
+        "path": "/requirements/REQ-002/versions/6/reviews",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/preflight",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/batches",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/tickets",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1/retests",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/clone",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/3/batches",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/3/reviews",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/releases/3/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/releases/1/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/releases/3/export?format=csv",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-002/change-impacts",
+        "status": 200
+      }
+    ]
+  },
+  "migration": {
+    "legacy_actions_cli": {
+      "legacy_rows_unchanged": {
+        "requirements": 5,
+        "devices": 0,
+        "releases": 2,
+        "test_cases": 5,
+        "release_plans": 2,
+        "revisions": 5,
+        "release_batches": 3,
+        "runs": 16,
+        "release_reviews": 3,
+        "release_run_members": 15,
+        "action_tickets": 1,
+        "action_events": 5,
+        "action_retests": 1
+      },
+      "schema_versions": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "requirement_versions_created": 5,
+      "unknown_legacy_plan_items": 10,
+      "integrity_check": "ok",
+      "foreign_key_check": []
+    },
+    "existing_actions_server": {
+      "legacy_rows_unchanged": {
+        "requirements": 5,
+        "devices": 0,
+        "releases": 2,
+        "test_cases": 5,
+        "release_plans": 2,
+        "revisions": 5,
+        "release_batches": 3,
+        "runs": 16,
+        "release_reviews": 3,
+        "release_run_members": 15,
+        "action_tickets": 1,
+        "action_events": 5,
+        "action_retests": 1
+      },
+      "schema_versions": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "requirement_versions_created": 5,
+      "unknown_legacy_plan_items": 10,
+      "integrity_check": "ok",
+      "foreign_key_check": []
+    },
+    "user_database": {
+      "legacy_rows_unchanged": {
+        "requirements": 5,
+        "devices": 0,
+        "test_cases": 1,
+        "revisions": 1,
+        "runs": 2,
+        "releases": 0,
+        "release_plans": 0,
+        "action_tickets": 0,
+        "release_batches": 0,
+        "action_events": 0,
+        "action_retests": 0,
+        "release_run_members": 0,
+        "release_reviews": 0
+      },
+      "schema_versions": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "requirement_versions_created": 5,
+      "unknown_legacy_plan_items": 0,
+      "integrity_check": "ok",
+      "foreign_key_check": []
+    },
+    "legacy_api": {
+      "run_version_label": "버전 정보 없음",
+      "run_version_id": null,
+      "plan_items_unknown": 5,
+      "past_reviews_preserved": 3
+    }
+  },
+  "concurrent_change_test": {
+    "requests": 4,
+    "created": 1,
+    "conflicts": 3
+  },
+  "authentication": "demo role headers only, not production authentication",
+  "commit_push_deploy": false
+}

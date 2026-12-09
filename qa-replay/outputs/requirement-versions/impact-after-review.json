@@ -1,0 +1,274 @@
+{
+  "current_version_id": 6,
+  "scenarios": [
+    {
+      "id": 1,
+      "requirement_id": "REQ-002",
+      "name": "기본 시나리오"
+    }
+  ],
+  "impacts": [
+    {
+      "id": 1,
+      "requirement_version_id": 6,
+      "previous_version_id": 2,
+      "track_id": 1,
+      "source_revision_id": 1,
+      "created_at": "2026-12-09T03:58:25.090409+00:00",
+      "status": "검토 완료",
+      "requirement_version": {
+        "id": 6,
+        "requirement_id": "REQ-002",
+        "version": 2,
+        "title": "일련번호 중복 등록 오류 코드",
+        "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+        "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+        "actor": "engineer",
+        "created_at": "2026-12-09T03:58:25.088317+00:00",
+        "origin": "change"
+      },
+      "previous_requirement_version": {
+        "id": 2,
+        "requirement_id": "REQ-002",
+        "version": 1,
+        "title": "같은 일련번호는 중복 등록할 수 없다",
+        "description": "같은 일련번호로 두 번 등록하면 두 번째 요청은 409를 반환한다.",
+        "change_reason": "최초 등록",
+        "actor": "engineer",
+        "created_at": "2026-12-09T03:57:47.488275+00:00",
+        "origin": "initial"
+      },
+      "diff": {
+        "title": {
+          "before": "같은 일련번호는 중복 등록할 수 없다",
+          "after": "일련번호 중복 등록 오류 코드",
+          "changed": true
+        },
+        "description": {
+          "before": "같은 일련번호로 두 번 등록하면 두 번째 요청은 409를 반환한다.",
+          "after": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+          "changed": true
+        }
+      },
+      "scenario": {
+        "id": 1,
+        "case_id": 1,
+        "version": 1,
+        "scenario": {
+          "title": "같은 일련번호는 중복 등록할 수 없다",
+          "steps": [
+            {
+              "action": "register",
+              "input": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              },
+              "expected_status": 201,
+              "expected_json": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              }
+            },
+            {
+              "action": "register",
+              "input": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              },
+              "expected_status": 409,
+              "expected_json": {
+                "detail": "동일 일련번호가 이미 등록되어 있습니다"
+              }
+            }
+          ]
+        },
+        "approved": true
+      },
+      "latest_run": {
+        "requirement_version_id": 6,
+        "requirement_version_label": "v2",
+        "requirement_snapshot": {
+          "id": 6,
+          "requirement_id": "REQ-002",
+          "version": 2,
+          "title": "일련번호 중복 등록 오류 코드",
+          "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+          "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+          "actor": "engineer",
+          "created_at": "2026-12-09T03:58:25.088317+00:00",
+          "origin": "change"
+        },
+        "scenario_version_id": 2,
+        "scenario_id": 1,
+        "scenario_link_id": 2,
+        "change_review_id": 1,
+        "requirement_id": "REQ-002",
+        "test_case_id": 1,
+        "revision_id": 2,
+        "test_case_version": 2,
+        "run_id": 4,
+        "target_version": "v3",
+        "original_run_id": null,
+        "executed_at": "2026-12-09T03:58:25.409093+00:00",
+        "verdict": "PASS",
+        "scenario": {
+          "title": "같은 일련번호는 중복 등록할 수 없다",
+          "steps": [
+            {
+              "action": "register",
+              "input": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              },
+              "expected_status": 201,
+              "expected_json": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              }
+            },
+            {
+              "action": "register",
+              "input": {
+                "name": "QA 장비",
+                "serial_number": "QA-001"
+              },
+              "expected_status": 409,
+              "expected_json": {
+                "detail": "동일 일련번호가 이미 등록되어 있습니다",
+                "code": "DUPLICATE_SERIAL"
+              }
+            }
+          ]
+        },
+        "checks": [
+          {
+            "step": 1,
+            "field": "http_status",
+            "expected": 201,
+            "actual": 201,
+            "passed": true
+          },
+          {
+            "step": 1,
+            "field": "name",
+            "expected": "QA 장비",
+            "actual": "QA 장비",
+            "present": true,
+            "passed": true
+          },
+          {
+            "step": 1,
+            "field": "serial_number",
+            "expected": "QA-001",
+            "actual": "QA-001",
+            "present": true,
+            "passed": true
+          },
+          {
+            "step": 2,
+            "field": "http_status",
+            "expected": 409,
+            "actual": 409,
+            "passed": true
+          },
+          {
+            "step": 2,
+            "field": "detail",
+            "expected": "동일 일련번호가 이미 등록되어 있습니다",
+            "actual": "동일 일련번호가 이미 등록되어 있습니다",
+            "present": true,
+            "passed": true
+          },
+          {
+            "step": 2,
+            "field": "code",
+            "expected": "DUPLICATE_SERIAL",
+            "actual": "DUPLICATE_SERIAL",
+            "present": true,
+            "passed": true
+          }
+        ],
+        "system_error": null
+      },
+      "related_tickets": [
+        {
+          "id": 1,
+          "original_run_id": 2,
+          "release_id": 2,
+          "title": "중복 등록 응답 오류 코드 추가",
+          "assignee": "담당자 A",
+          "due_date": "2026-12-20",
+          "priority": "높음",
+          "correction": "v3 데모 API의 409 응답에 DUPLICATE_SERIAL 추가",
+          "reference": "",
+          "status": "완료",
+          "created_at": "2026-12-09T03:58:25.267590+00:00",
+          "updated_at": "2026-12-09T03:58:25.347509+00:00",
+          "closed_run_id": 3
+        }
+      ],
+      "review": {
+        "id": 1,
+        "impact_id": 1,
+        "requirement_version_id": 6,
+        "track_id": 1,
+        "revision_id": 2,
+        "decision": "시나리오 수정",
+        "reviewer": "reviewer",
+        "reason": "기존 HTTP 409 비교를 유지하고 code 필드 비교를 추가함",
+        "decided_at": "2026-12-09T03:58:25.190173+00:00"
+      },
+      "reviews": [
+        {
+          "id": 1,
+          "impact_id": 1,
+          "requirement_version_id": 6,
+          "track_id": 1,
+          "revision_id": 2,
+          "decision": "시나리오 수정",
+          "reviewer": "reviewer",
+          "reason": "기존 HTTP 409 비교를 유지하고 code 필드 비교를 추가함",
+          "decided_at": "2026-12-09T03:58:25.190173+00:00"
+        }
+      ],
+      "approved_link": {
+        "id": 2,
+        "requirement_version_id": 6,
+        "track_id": 1,
+        "revision_id": 2,
+        "change_review_id": 1,
+        "actor": "reviewer",
+        "reason": "기존 HTTP 409 비교를 유지하고 code 필드 비교를 추가함",
+        "created_at": "2026-12-09T03:58:25.190173+00:00"
+      }
+    }
+  ],
+  "readiness": {
+    "verdict": "READY",
+    "reasons": [],
+    "requirement_versions": [
+      {
+        "id": 6,
+        "requirement_id": "REQ-002",
+        "version": 2,
+        "title": "일련번호 중복 등록 오류 코드",
+        "description": "같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.",
+        "change_reason": "클라이언트가 오류 원인을 코드로 구분하도록 명세 강화",
+        "actor": "engineer",
+        "created_at": "2026-12-09T03:58:25.088317+00:00",
+        "origin": "change"
+      }
+    ],
+    "items": [
+      {
+        "requirement_id": "REQ-002",
+        "requirement_version_id": 6,
+        "revision_id": 2,
+        "track_id": 1,
+        "scenario_link_id": 2,
+        "change_review_id": 1,
+        "requirement_snapshot": "{\"id\": 6, \"requirement_id\": \"REQ-002\", \"version\": 2, \"title\": \"일련번호 중복 등록 오류 코드\", \"description\": \"같은 일련번호로 중복 등록하면 409와 오류 코드 DUPLICATE_SERIAL을 반환한다.\", \"change_reason\": \"클라이언트가 오류 원인을 코드로 구분하도록 명세 강화\", \"actor\": \"engineer\", \"created_at\": \"2026-12-09T03:58:25.088317+00:00\", \"origin\": \"change\"}"
+      }
+    ]
+  }
+}

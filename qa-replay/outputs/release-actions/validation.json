@@ -1,0 +1,258 @@
+{
+  "date_kst": "2026-12-09",
+  "source_folder": "<local-workspace>/qa-replay",
+  "git_repository": false,
+  "git_diff_check": "not available: not a git repository",
+  "fallback_whitespace_check": {
+    "command": "git -c core.autocrlf=false diff --no-index --check <before-or-empty> <file>",
+    "files": 14,
+    "result": "passed"
+  },
+  "relative_links": {
+    "checked": 17,
+    "broken": 0
+  },
+  "tests": {
+    "before": 11,
+    "after": 20,
+    "seconds": 3.37,
+    "result": "passed",
+    "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider"
+  },
+  "concurrent_ticket_creation": {
+    "requests": 12,
+    "tickets_created": 1
+  },
+  "migration": {
+    "version": 1,
+    "cli_ran": true,
+    "old_rows_preserved": {
+      "requirements": 5,
+      "test_cases": 1,
+      "revisions": 1,
+      "runs": 2
+    },
+    "integrity_check": "ok",
+    "foreign_key_check": [],
+    "orm_and_sql_idempotency": "each tested twice"
+  },
+  "frontend": {
+    "typescript": "passed",
+    "portable_build": "passed",
+    "standard_build": "failed: esbuild spawn EPERM",
+    "static_http": 200,
+    "assets_http": 200
+  },
+  "browser": {
+    "verified": false,
+    "tool_error": "failed to write kernel assets: path not found (os error 3)",
+    "headless_errors": [
+      "spawn EPERM",
+      "platform_channel.cc:112 access denied (0x5)"
+    ],
+    "clicks_and_browser_downloads": "not verified"
+  },
+  "http_demo": {
+    "transport": "real HTTP to local uvicorn; not browser",
+    "base_url": "http://127.0.0.1:8002",
+    "release_ids": [
+      1,
+      2
+    ],
+    "original_run_id": 2,
+    "ticket_id": 1,
+    "retest_run_id": 6,
+    "first_approval_id": 2,
+    "latest_approval_id": 3,
+    "reviews_preserved": 3,
+    "v1_unchanged": true,
+    "csv_bom": true,
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/releases",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-001",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-002",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-003",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-004",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/requirements/REQ-005",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/1/batches",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/runs/2",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases/1/tickets",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases/1/tickets",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 422
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1/retests",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1/retests",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/1/clone",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/batches",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 403
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/tickets/1",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/batches",
+        "status": 201
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 409
+      },
+      {
+        "method": "POST",
+        "path": "/releases/2/reviews",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/runs/2",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/releases/2/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/releases/1/export",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/releases/2/export?format=csv",
+        "status": 200
+      }
+    ]
+  },
+  "changed_files": [
+    ".gitignore",
+    "README.md",
+    "backend/main.py",
+    "backend/models.py",
+    "backend/schemas.py",
+    "backend/workflow.py",
+    "backend/migrate.py",
+    "backend/migrations/001_release_actions.sql",
+    "frontend/src/main.tsx",
+    "frontend/src/ReleaseWorkspace.tsx",
+    "frontend/src/style.css",
+    "tests/test_release_actions.py",
+    "tools/release_demo.py",
+    "docs/release-actions.md"
+  ],
+  "commands": [
+    "git status --short",
+    "git remote -v",
+    "git branch --show-current",
+    ".venv/Scripts/python.exe -m backend.migrate",
+    ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+    "node node_modules/typescript/bin/tsc -b",
+    "node node_modules/vite/bin/vite.js build",
+    "node build-portable.mjs",
+    ".venv/Scripts/python.exe tools/release_demo.py",
+    "git diff --check"
+  ],
+  "authentication": "fixed demo roles only; no production authentication",
+  "commit_push_deploy": false
+}

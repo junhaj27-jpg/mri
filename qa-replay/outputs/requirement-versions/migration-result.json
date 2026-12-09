@@ -1,0 +1,95 @@
+{
+  "legacy_actions_cli": {
+    "legacy_rows_unchanged": {
+      "requirements": 5,
+      "devices": 0,
+      "releases": 2,
+      "test_cases": 5,
+      "release_plans": 2,
+      "revisions": 5,
+      "release_batches": 3,
+      "runs": 16,
+      "release_reviews": 3,
+      "release_run_members": 15,
+      "action_tickets": 1,
+      "action_events": 5,
+      "action_retests": 1
+    },
+    "schema_versions": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "requirement_versions_created": 5,
+    "unknown_legacy_plan_items": 10,
+    "integrity_check": "ok",
+    "foreign_key_check": []
+  },
+  "existing_actions_server": {
+    "legacy_rows_unchanged": {
+      "requirements": 5,
+      "devices": 0,
+      "releases": 2,
+      "test_cases": 5,
+      "release_plans": 2,
+      "revisions": 5,
+      "release_batches": 3,
+      "runs": 16,
+      "release_reviews": 3,
+      "release_run_members": 15,
+      "action_tickets": 1,
+      "action_events": 5,
+      "action_retests": 1
+    },
+    "schema_versions": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "requirement_versions_created": 5,
+    "unknown_legacy_plan_items": 10,
+    "integrity_check": "ok",
+    "foreign_key_check": []
+  },
+  "user_database": {
+    "legacy_rows_unchanged": {
+      "requirements": 5,
+      "devices": 0,
+      "test_cases": 1,
+      "revisions": 1,
+      "runs": 2,
+      "releases": 0,
+      "release_plans": 0,
+      "action_tickets": 0,
+      "release_batches": 0,
+      "action_events": 0,
+      "action_retests": 0,
+      "release_run_members": 0,
+      "release_reviews": 0
+    },
+    "schema_versions": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "requirement_versions_created": 5,
+    "unknown_legacy_plan_items": 0,
+    "integrity_check": "ok",
+    "foreign_key_check": []
+  },
+  "legacy_api": {
+    "run_version_label": "버전 정보 없음",
+    "run_version_id": null,
+    "plan_items_unknown": 5,
+    "past_reviews_preserved": 3
+  }
+}
