@@ -4,12 +4,41 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .test-work/
-data/synthetic_segmentation/
 .streamlit/secrets.toml
-data/raw/*
-data/processed/*
-data/reports/*
-data/auth/
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/reports/.gitkeep
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data: ignore everything under data/ (DICOM files often have no extension)
+/data/**
+!/data/raw/
+!/data/processed/
+!/data/reports/
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/data/reports/.gitkeep
+
+# Viewer outputs, uploads and logs derived from scans
+/outputs/
+/work/
+
+# Generated meshes (already tracked files stay tracked)
+/frontend/static/meshes/*
+*.[gG][lL][bB]
+*.[sS][tT][lL]
+
+# Medical images anywhere in the repository
+*.[dD][cC][mM]
+*.[dD][iI][cC][oO][mM]
+*.[iI][mM][aA]
+[dD][iI][cC][oO][mM][dD][iI][rR]
+*.[nN][iI][iI]
+*.[nN][iI][iI].[gG][zZ]
+*.[mM][gG][zZ]
+*.[mM][gG][hH]
+*.[nN][rR][rR][dD]
+*.[nN][hH][dD][rR]
+*.[mM][hH][aA]
+*.[mM][hH][dD]

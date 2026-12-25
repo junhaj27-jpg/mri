@@ -1,548 +1,227 @@
-# Brain MRI 3D Visualization & Volume Measurement Web Service
+# Brain MRI 시각화 · 분할 평가 · 부피 측정
 
-## CPU PyTorch 합성 ROI 분할 비교
+DICOM/NIfTI 뇌 MRI를 읽어 2D 단면과 3D 표면으로 보여 주고, 마스크의 부피를 계산하는 **로컬 연구용 웹 뷰어**입니다. 별도로, 합성 데이터에서 임계값 방식과 소형 U-Net을 비교하는 **재현 가능한 분할 실험**을 포함합니다.
 
-기존 NIfTI 로딩·슬라이스·임계값 마스크·오버레이를 재사용해 **2D 합성 ROI 분할**을 추가했습니다. 원본 볼륨 ID 단위로 분할하고, validation에서 선택한 기존 밝은 후보 임계값과 소형 U-Net을 같은 독립 test에서 비교합니다. 실제 환자·해부학적 뇌 영역·종양 진단 성능이 아닙니다.
+> **의료기기가 아닙니다.** 진단이나 치료 판단에 사용할 수 없습니다. 분할 성능 수치는 모두 합성 데이터의 결과이며, 실제 환자 MRI에서는 검증하지 않았습니다.
 
-별도 Python 3.12 환경에서 CPU PyTorch 설치 후 실행합니다.
+![합성 ROI 비교: 입력, 정답, 임계값, U-Net](artifacts/synthetic_segmentation/comparison.png)
+
+*코드로 생성한 합성 영상입니다. 환자 데이터가 아닙니다.*
+
+## 핵심 요약
+
+| 영역 | 구현 내용 | 근거 |
+|---|---|---|
+| 의료영상 입출력 | DICOM 시리즈 탐색, Rescale 적용, NIfTI 축 표준화 | [DICOM/NIfTI](docs/dicom-pipeline.md) |
+| 분할 실험 | 볼륨 단위 분할, 누수 방지, U-Net과 기준선 비교 | [모델 평가](docs/model-evaluation.md) |
+| 뇌 추출 연동 | SynthStrip·HD-BET 실행, 신뢰 등급에 따른 3D 차단 | [분할](docs/segmentation.md) |
+| 부피 측정 | 복셀 수 × 간격, 영역별 CSV | [부피 측정](docs/volume-measurement.md) |
+| 3D 재구성 | Marching Cubes, 메시 정리, GLB/STL | [3D 재구성](docs/3d-reconstruction.md) |
+| 웹 서비스 | 표준 라이브러리 HTTP 서버, 세션 인증, Three.js | [아키텍처](docs/architecture.md) |
+| QA 도구 | 요구사항 버전, 실행 증빙, 릴리스 검토 (FastAPI, 독립 앱) | [QA Replay](qa-replay/README.md) |
+
+## 분할 실험 결과
+
+합성 test 볼륨 12개(단면 96개)의 결과입니다.
+
+| 방법 | Dice | IoU | ROI가 있는 볼륨만: Dice / IoU |
+|---|---:|---:|---:|
+| 임계값 (90 백분위수) | 0.5368 | 0.4283 | 0.6441 / 0.5140 |
+| **Tiny U-Net** (29,321 파라미터) | **0.9687** | **0.9399** | **0.9625 / 0.9279** |
+
+- **분할:** 볼륨 단위로 train 36 / validation 12 / test 12. 같은 볼륨의 단면은 한 세트에만 들어갑니다.
+- **선택:** 임계값과 epoch는 validation으로만 정했고, 학습 코드는 test를 읽지 않습니다.
+- **재현:** 저장된 체크포인트를 다시 평가해 같은 수치를 얻었습니다. 다른 CPU에서 처음부터 재학습하면 0.9612 / 0.9262로 조금 달랐습니다.
+- **주의:** 임계값 방식은 ROI가 없는 단면에서도 거의 항상 영역을 검출하므로 불리합니다. 그래서 ROI가 있는 볼륨만의 결과를 함께 적었습니다.
+
+원본 기록: [metrics.json](artifacts/synthetic_segmentation/metrics.json) · [selection.json](artifacts/synthetic_segmentation/selection.json)
+
+## 구조
+
+```mermaid
+flowchart LR
+    A["DICOM / NIfTI"] --> B["로딩 · 정규화"]
+    B --> C["2D 단면 뷰어"]
+    B --> D["뇌 추출<br/>SynthStrip / HD-BET"]
+    D --> E{"신뢰 가능한<br/>마스크인가"}
+    E -- 예 --> F["Marching Cubes<br/>최종 3D"]
+    E -- 아니오 --> G["디버그 미리보기"]
+    D --> H["복셀 부피"]
+    B -. 로더 공유 .-> I["합성 ROI 실험<br/>임계값 vs U-Net"]
+```
+
+U-Net 실험은 웹 뷰어와 연결되어 있지 않은 별도 오프라인 실험입니다.
+
+```text
+mri/
+├─ run_backend_frontend.py    MRI 웹 뷰어 실행 (포트 8000)
+├─ app.py                     Streamlit MVP (포트 8501)
+├─ backend/server.py          ThreadingHTTPServer, 인증, API
+├─ frontend/                  HTML · CSS · JavaScript
+├─ mri_loader.py              DICOM/NIfTI → MRIData
+├─ utils/dicom_loader.py      시리즈 탐색, 볼륨 구성
+├─ preprocessing.py           강도 정규화, 단면 추출
+├─ skull_stripping.py         SynthStrip · HD-BET 연동, 품질 검사
+├─ brain_mask.py              마스크 정제, 디버그 마스크
+├─ region_segmentation.py     SynthSeg 연동, 영역별 부피
+├─ mesh_builder.py            Marching Cubes, GLB/STL
+├─ segmentation/              합성 ROI 생성 · 학습 · 평가
+├─ tests/                     분할 실험 테스트
+├─ artifacts/                 체크포인트와 평가 기록
+├─ qa-replay/                 독립 FastAPI + React 앱
+└─ docs/                      기술 문서
+```
+
+## 실행 방법
+
+Python **3.12**가 필요합니다. 뷰어와 분할 실험은 NumPy 버전이 다르므로 가상환경을 따로 만듭니다.
+
+### 1. MRI 웹 뷰어
+
+Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run_backend_frontend.py
+```
+
+Linux
 
 ```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run_backend_frontend.py
+```
+
+브라우저에서 `http://127.0.0.1:8000`을 엽니다. 볼륨은 `data/processed/*.nii.gz`, `data/input/*.nii.gz`, `data/dicom/` 순으로 찾습니다. 첫 실행 때 고정된 기본 관리자 계정이 만들어지므로 외부에 공개하지 마세요.
+
+> 이 서버는 FastAPI가 아닙니다. 루트에서 `uvicorn backend.main:app`은 동작하지 않습니다.
+
+### 2. Streamlit MVP
+
+Windows (PowerShell)
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1
+```
+
+Linux
+
+```bash
+.venv/bin/python -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1
+```
+
+인증이 없으므로 `127.0.0.1`로 제한해 실행하세요.
+
+### 3. 분할 실험
+
+Windows (PowerShell)
+
+```powershell
+python -m venv .venv-segmentation
+.\.venv-segmentation\Scripts\Activate.ps1
 pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-segmentation.txt
+```
+
+Linux
+
+```bash
+python3.12 -m venv .venv-segmentation
+source .venv-segmentation/bin/activate
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-segmentation.txt
+```
+
+공통
+
+```bash
 python -m segmentation.generate --out data/synthetic_segmentation --seed 42
-python -m segmentation.train --data data/synthetic_segmentation --out artifacts/synthetic_segmentation --epochs 40 --seed 42
-python -m segmentation.evaluate --data data/synthetic_segmentation --run artifacts/synthetic_segmentation
-python -m pytest -q
+python -m segmentation.train --data data/synthetic_segmentation --out runs/exp1 --epochs 40 --seed 42
+python -m segmentation.evaluate --data data/synthetic_segmentation --run runs/exp1
+python -m pytest -q tests
 ```
 
-실측: test 12개 합성 볼륨·96슬라이스에서 macro-volume Dice/IoU는 기준선 **0.5368/0.4283**, U-Net **0.9687/0.9399**입니다. 13개 테스트가 통과했습니다.
+`evaluate`는 `--run` 폴더의 결과를 덮어씁니다. 저장소의 기록을 보존하려면 `artifacts/`를 직접 지정하지 마세요.
 
-[데이터·분할·빈 마스크·집계·실측 지표·예시 그림](docs/synthetic_segmentation.md) · [학습 코드](segmentation/train.py) · [검증 선택](artifacts/synthetic_segmentation/selection.json) · [테스트](tests/test_segmentation.py)
+### 4. QA Replay
 
-## Screen Preview
+Windows (PowerShell)
 
-### Login
-
-![Login](docs/screen-design/assets/01-login.png)
-
-### Dashboard
-
-![Dashboard 1](docs/screen-design/assets/02-dashboard-1.png)
-
-![Dashboard 2](docs/screen-design/assets/03-dashboard-2.png)
-
-### Studies
-
-![Studies](docs/screen-design/assets/04-studies.png)
-
-### 2D Viewer
-
-![2D Viewer](docs/screen-design/assets/05-2d-viewer.png)
-
-### Volume
-
-![Volume](docs/screen-design/assets/06-volume.png)
-
-### 3D Viewer
-
-![3D Viewer](docs/screen-design/assets/07-3d-viewer.png)
-
-### AI Assist
-
-![AI Assist](docs/screen-design/assets/08-ai-assist.png)
-
-### Guide
-
-![Guide](docs/screen-design/assets/09-guide.png)
-
-### Admin
-
-![Admin](docs/screen-design/assets/10-admin.png)
-
-## 1. 프로젝트 개요
-
-본 프로젝트는 Brain MRI 데이터를 기반으로 병변 또는 종양 의심 영역을 3D로 시각화하고, segmentation mask를 활용하여 부피를 cm³ 단위로 계산하는 연구용 웹 프로토타입입니다.
-
-MRI 원본 데이터를 의료 진단에 직접 사용하는 것이 아니라, DICOM/NIfTI 기반 의료영상 데이터를 웹서비스에서 조회 가능한 형태로 변환하고, 2D 슬라이스 뷰어, 3D 모델 뷰어, 부피 계산 결과, 시점별 변화 추적 기능을 제공하는 것을 목표로 합니다.
-
-본 시스템은 의료진의 진단을 대체하지 않으며, 의료영상 분석 흐름을 이해하고 구현하기 위한 포트폴리오용 연구 프로젝트입니다.
-
----
-
-## 2. 프로젝트 목표
-
-본 프로젝트의 핵심 목표는 다음과 같습니다.
-
-* Brain MRI CD/DICOM 데이터를 분석 가능한 구조로 정리
-* MRI 데이터를 NIfTI 또는 내부 분석 포맷으로 변환
-* MRI 슬라이스를 웹에서 확인할 수 있는 2D 뷰어 구현
-* 병변 또는 종양 의심 영역의 segmentation mask 기반 부피 계산
-* mask 데이터를 3D mesh 모델로 변환
-* PC 및 모바일 브라우저에서 3D 모델 확인
-* 시점별 MRI 부피 변화량 및 변화율 확인
-* 민감 의료영상 데이터 보호를 고려한 원격 PC 기반 분석 구조 설계
-
----
-
-## 3. 주요 기능
-
-### 3.1 MRI 데이터 목록 관리
-
-MRI 촬영 시점을 `T01 ~ T12`와 같은 비식별 라벨로 관리합니다.
-실제 환자번호, 병원명, 촬영일은 공개 저장소에 포함하지 않습니다.
-
-예시 분류:
-
-| 구간        | 의미                              |
-| --------- | ------------------------------- |
-| T01 ~ T04 | 외과적 수술 관련 MRI 추적 구간             |
-| T04 ~ T05 | 병원 또는 장비 변경 구간                  |
-| T05 ~ T07 | 항암제 치료 시점 인접 구간                 |
-| T08 이후    | 감마나이프 수술 이후 장기 추적 구간            |
-| T09 ~ T12 | 큰 변화가 없는 stable follow-up 예상 구간 |
-
-단, 모든 치료 이벤트 정보는 의료적 판정이 아니라 데이터 분류를 위한 참고 라벨로만 사용합니다.
-
----
-
-### 3.2 2D MRI 슬라이스 뷰어
-
-MRI 데이터를 슬라이스 단위로 확인할 수 있는 웹 기반 2D 뷰어를 제공합니다.
-
-* MRI 대표 슬라이스 확인
-* preview image 표시
-* mask overlay image 표시
-* PC 브라우저 기반 확인
-* 추후 모바일 대응 가능
-
----
-
-### 3.3 병변 부피 계산
-
-segmentation mask를 기준으로 병변 또는 종양 의심 영역의 부피를 계산합니다.
-
-계산 방식:
-
-```txt
-volume_cm3 = mask_voxel_count × spacing_x × spacing_y × spacing_z / 1000
-```
-
-여기서 spacing 값은 MRI voxel의 실제 크기(mm)를 의미합니다.
-계산 결과는 cm³ 단위로 표시합니다.
-
----
-
-### 3.4 3D 모델 생성 및 웹 뷰어
-
-mask 데이터를 기반으로 marching cubes 알고리즘을 적용하여 3D mesh 모델을 생성합니다.
-
-생성된 모델은 웹과 모바일 브라우저에서 확인할 수 있도록 `.glb` 형식으로 제공하는 것을 목표로 합니다.
-
-지원 목표:
-
-* 3D 모델 회전
-* 확대/축소
-* 모바일 터치 조작
-* 부피 결과 동시 표시
-* 시점별 3D 모델 선택
-
----
-
-### 3.5 시점별 변화 추적
-
-여러 MRI 시점의 부피 결과를 비교하여 변화량과 변화율을 계산합니다.
-
-예시:
-
-| 시점  | 구간                         | 부피(cm³) |   변화량 |    변화율 |
-| --- | -------------------------- | ------: | ----: | -----: |
-| T01 | surgery_follow_up          |    42.3 |     - |      - |
-| T04 | surgery_follow_up          |    41.8 |  -0.5 | -1.18% |
-| T05 | hospital_transition        |    42.0 | 비교 주의 |  비교 주의 |
-| T08 | post_gamma_knife_follow_up |    39.4 |  -2.6 | -6.19% |
-| T12 | recent_follow_up           |    38.9 |  -0.5 | -1.27% |
-
-T04~T05 구간은 병원 또는 장비 변경 가능성이 있으므로 직접적인 치료 효과 판단 구간으로 사용하지 않습니다.
-
----
-
-## 4. 시스템 구조
-
-본 프로젝트는 원본 의료영상 데이터를 외부 서버에 업로드하지 않고, 원격 PC를 분석 서버로 활용하는 구조를 기준으로 설계했습니다.
-
-```txt
-사용자 PC / 모바일
-        ↓
-FastAPI Web Server
-        ↓
-원격 PC 기반 분석 환경
-        ├─ 원본 MRI CD/DICOM 보관
-        ├─ NIfTI 변환
-        ├─ 슬라이스 이미지 생성
-        ├─ segmentation mask 관리
-        ├─ 부피 계산
-        ├─ 3D mesh 모델 생성
-        └─ 분석 결과 JSON 저장
-```
-
-GitHub에는 코드와 샘플 메타데이터만 공개하며, 원본 MRI 파일은 포함하지 않습니다.
-
----
-
-## 5. 폴더 구조
-
-```txt
-mri-3d-web/
-├─ backend/
-│  ├─ main.py
-│  ├─ database.py
-│  ├─ models.py
-│  └─ routers/
-│     ├─ studies.py
-│     ├─ analysis.py
-│     └─ tracking.py
-│
-├─ frontend/
-│  ├─ index.html
-│  ├─ studies.html
-│  ├─ viewer.html
-│  ├─ volume.html
-│  ├─ three_d.html
-│  └─ static/
-│     ├─ css/
-│     │  └─ style.css
-│     └─ js/
-│        ├─ api.js
-│        ├─ studies.js
-│        ├─ viewer.js
-│        ├─ volume.js
-│        └─ three_viewer.js
-│
-├─ media/
-│  ├─ slices/
-│  ├─ overlays/
-│  ├─ models/
-│  └─ reports/
-│
-├─ sample_data/
-│  ├─ metadata_sample.csv
-│  ├─ tracking_sample.csv
-│  └─ result_sample.json
-│
-├─ db/
-│  └─ mri_analysis.db
-│
-├─ requirements.txt
-├─ README.md
-└─ .gitignore
-```
-
----
-
-## 6. 원본 MRI 데이터 보관 구조
-
-원본 MRI CD/DICOM 파일은 GitHub에 업로드하지 않고, 로컬 또는 원격 PC의 private 경로에만 보관합니다.
-
-예시:
-
-```txt
-C:\mri_data\
-├─ raw_private\
-│  ├─ T01_cd_original
-│  ├─ T02_cd_original
-│  ├─ T03_cd_original
-│  └─ ...
-│
-├─ encrypted\
-├─ nifti\
-├─ slices\
-├─ masks\
-├─ models\
-├─ reports\
-└─ db\
-```
-
-각 CD 원본은 그대로 보존하고, 분석용 데이터는 NIfTI, PNG, mask, GLB, JSON 형태로 별도 생성합니다.
-
----
-
-## 7. 데이터 보호 정책
-
-본 프로젝트는 개인 의료영상 데이터를 다루는 구조를 고려하여 다음 원칙을 적용합니다.
-
-* 원본 DICOM/MRI 파일은 GitHub에 업로드하지 않음
-* 실제 환자번호, 이름, 생년월일, 촬영일, 병원명은 공개하지 않음
-* MRI 시점은 `T01`, `T02`와 같은 비식별 라벨로 관리
-* 병원 정보는 `HOSP_A`, `HOSP_B`와 같은 가명으로 관리
-* 원본 파일은 로컬 또는 원격 PC의 private 폴더에만 보관
-* 외부 공개용 저장소에는 코드, 샘플 메타데이터, 샘플 결과 JSON만 포함
-* 분석 결과는 의료적 진단이 아닌 연구용 분석 보조 결과로 표시
-
----
-
-## 8. 데이터베이스 설계 방향
-
-MRI 원본 파일 자체는 DB에 저장하지 않습니다.
-DB에는 파일 경로, 비식별 메타데이터, 분석 결과만 저장합니다.
-
-저장 대상:
-
-* patient_code
-* study_label
-* study_order
-* hospital_group
-* event_type
-* raw_path
-* nifti_path
-* slice_dir
-* mask_path
-* model_3d_path
-* volume_cm3
-* analysis_status
-* created_at
-
-저장하지 않는 정보:
-
-* 실제 환자번호
-* 실제 이름
-* 실제 촬영일
-* 주민등록번호
-* 원본 DICOM 파일 자체
-* 암호 또는 비밀번호
-
----
-
-## 9. 기술 스택
-
-### Backend
-
-* Python
-* FastAPI
-* SQLite
-* SQLAlchemy
-* Pydantic
-
-### Medical Image Processing
-
-* pydicom
-* nibabel
-* SimpleITK
-* NumPy
-* OpenCV
-* scikit-image
-* trimesh
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-* Three.js
-* GLTFLoader
-* 반응형 웹 구조
-
-### Security / Data Handling
-
-* cryptography
-* local encrypted backup
-* `.gitignore` 기반 민감 파일 제외
-
----
-
-## 10. 실행 방법
-
-### 10.1 가상환경 생성
-
-```bash
+```powershell
+cd qa-replay
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8003
 ```
 
-### 10.2 패키지 설치
+Linux
 
 ```bash
-pip install -r requirements.txt
+cd qa-replay
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8003
 ```
 
-### 10.3 서버 실행
+화면을 빌드하지 않으면 API만 제공됩니다. API 문서는 `http://127.0.0.1:8003/docs`에서 볼 수 있습니다. 화면 빌드는 [QA Replay 문서](qa-replay/README.md)를 참고하세요.
+
+### 5. Docker (Streamlit만 실행)
 
 ```bash
-uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+docker build -t brain-mri-viewer .
+docker run --rm -p 127.0.0.1:8501:8501 -v /path/to/data:/data:ro brain-mri-viewer
 ```
 
-### 10.4 PC에서 접속
+실행 후 화면의 데이터 폴더에 `/data`를 입력합니다. [.dockerignore](.dockerignore)는 Streamlit 실행에 필요한 파일만 이미지에 넣는 허용 목록입니다. 실제 Docker 빌드로는 아직 확인하지 못했으므로, 이미지를 공유하기 전에 내용을 확인하세요. [자세한 설명](docs/limitations.md#33-docker)
 
-```txt
-http://127.0.0.1:8000
-```
+## 검증 현황
 
-### 10.5 같은 와이파이 모바일에서 접속
+| 항목 | 상태 (2026-12-26) |
+|---|---|
+| 분할 실험 테스트 13개 | 새로 실행, 통과 |
+| QA Replay 테스트 29개 | 새로 실행, 통과 |
+| 저장된 체크포인트 재평가 | 새로 실행, 기록과 동일 |
+| 웹 서버 주요 화면·API | 새로 실행, 합성 볼륨으로 확인 |
+| Streamlit 첫 화면 | 새로 실행, 기동 확인 |
+| Linux 명령, Docker 빌드 | **확인하지 못함** |
+| HD-BET · SynthStrip · SynthSeg | **실행하지 않음** |
+| QA Replay 화면 빌드 | **이번에 실행하지 않음** |
+| 실제 환자 MRI 정확도 | **평가하지 않음** |
 
-원격 PC의 IP 확인:
+과거 기록과 새 결과의 비교는 [모델 평가](docs/model-evaluation.md#6-재현-결과)에 있습니다.
 
-```bash
-ipconfig
-```
+## 알려진 한계
 
-예시:
+- 슬라이스 간격이 축마다 다르면 최종 GLB의 비율이 왜곡됩니다.
+- DICOM 촬영 방향에 따라 화면의 단면 이름이 실제와 다를 수 있습니다.
+- 시점별 부피 추적 화면은 **고정된 예시값**입니다.
+- 종양·병변을 자동으로 분할하는 모델은 없습니다.
+- DICOM 비식별화 기능이 없습니다.
 
-```txt
-http://192.168.0.15:8000
-```
+재현 방법, 보안 위험, 개선 순서는 [한계와 로드맵](docs/limitations.md)에 정리했습니다.
 
-3D 뷰어 접속:
+## 이 프로젝트가 보여 주는 역량
 
-```txt
-http://192.168.0.15:8000/three-d
-```
+| 역량 | 코드에서 확인할 부분 |
+|---|---|
+| 의료영상 데이터 이해 | 복셀 간격, 축 순서, Rescale, 방향 벡터 처리 |
+| 신뢰할 수 있는 평가 | 볼륨 단위 분할, test 격리 테스트, 해시 검증, 빈 마스크 분리 집계 |
+| 컴퓨터 비전 | U-Net 구현, 형태학 연산, 연결 요소, Marching Cubes |
+| 안전을 고려한 설계 | 신뢰할 수 없는 마스크의 최종 3D 생성 차단 |
+| 서비스 구현 | 영상 처리 API, 세션 인증, 3D 웹 뷰어 |
+| 정직한 보고 | 합성 결과와 임상 성능 구분, 결함과 미검증 항목 공개 |
 
----
+## 문서
 
-## 11. 주요 화면
-
-| 페이지        | 설명             |
-| ---------- | -------------- |
-| `/`        | 프로젝트 소개 및 대시보드 |
-| `/studies` | MRI 시점 목록      |
-| `/viewer`  | 2D MRI 슬라이스 뷰어 |
-| `/volume`  | 부피 계산 결과       |
-| `/three-d` | 3D 병변 모델 뷰어    |
-
----
-
-## 12. API 예시
-
-### MRI 목록 조회
-
-```txt
-GET /api/studies
-```
-
-### 분석 결과 조회
-
-```txt
-GET /api/analysis/{study_label}
-```
-
-예시:
-
-```txt
-GET /api/analysis/T08
-```
-
-### 시점별 추적 결과 조회
-
-```txt
-GET /api/tracking/P001
-```
-
----
-
-## 13. 분석 결과 JSON 예시
-
-```json
-{
-  "patient_code": "P001",
-  "study_label": "T08",
-  "event_type": "post_gamma_knife_follow_up",
-  "volume_cm3": 39.4,
-  "change_cm3": -2.6,
-  "change_rate_percent": -6.19,
-  "model_3d_url": "/media/models/P001/T08/lesion_model.glb",
-  "preview_url": "/media/slices/P001/T08/preview_slice.png",
-  "overlay_url": "/media/overlays/P001/T08/overlay.png",
-  "notice": "본 결과는 의료진 진단을 대체하지 않는 연구용 분석 보조 결과입니다."
-}
-```
-
----
-
-## 14. `.gitignore` 정책
-
-원본 MRI와 분석 결과 파일은 GitHub에 올리지 않습니다.
-
-```gitignore
-.venv/
-__pycache__/
-*.pyc
-
-# DB
-*.db
-db/
-
-# private MRI data
-mri_data/
-raw_private/
-encrypted/
-decrypted_test/
-
-# medical image files
-*.dcm
-*.nii
-*.nii.gz
-*.npy
-*.npz
-
-# generated media
-media/uploads/
-media/processed/
-media/slices/
-media/overlays/
-media/masks/
-media/models/
-media/reports/
-
-# encrypted files
-*.enc
-
-# OS
-.DS_Store
-Thumbs.db
-```
-
----
-
-## 15. 구현 범위
-
-현재 목표는 의료기기 수준의 진단 시스템이 아니라, 다음 범위의 연구용 프로토타입입니다.
-
-포함 범위:
-
-* MRI CD/DICOM 데이터 관리 구조 설계
-* NIfTI 변환 기반 분석 구조
-* 2D 슬라이스 확인
-* segmentation mask 기반 부피 계산
-* 3D 모델 생성 및 웹 뷰어
-* PC/모바일 반응형 화면
-* 시점별 부피 변화 추적
-* 원본 의료영상 비공개 구조
-
-제외 범위:
-
-* 의료 진단 자동화
-* 암 확정 판정
-* 치료 효과 확정
-* 완치 또는 재발 여부 판단
-* PACS/EMR 직접 연동
-* 의료기기 인허가 수준 검증
-
----
-
-## 16. 포트폴리오 설명
-
-본 프로젝트는 실제 Brain MRI 데이터 관리 흐름을 바탕으로, 민감 의료영상 데이터를 외부 클라우드에 업로드하지 않고 원격 PC 기반 분석 환경에서 처리하는 구조를 설계했습니다.
-
-MRI 원본은 로컬 private 저장소에 보관하고, 웹서비스에서는 비식별화된 시점 라벨, 분석 결과 JSON, 3D 모델, 부피 계산 결과만 표시합니다.
-
-이를 통해 의료영상 데이터 처리, FastAPI 백엔드, Three.js 기반 3D 시각화, voxel 기반 부피 계산, 반응형 웹 구현, 민감정보 보호 설계를 함께 경험할 수 있도록 구성했습니다.
-
----
-
-## 17. 주의사항
-
-본 프로젝트는 연구용 및 포트폴리오용 프로토타입입니다.
-
-본 시스템의 분석 결과는 의료진의 진단을 대체하지 않으며, 실제 진단, 치료 효과 판정, 완치 또는 재발 여부 판단에 사용할 수 없습니다.
-
-원본 MRI 파일과 개인 의료정보는 공개 저장소에 포함하지 않습니다.
-# mri-project
+- [시스템 아키텍처](docs/architecture.md)
+- [DICOM/NIfTI 파이프라인](docs/dicom-pipeline.md)
+- [분할](docs/segmentation.md)
+- [부피 측정](docs/volume-measurement.md)
+- [3D 재구성](docs/3d-reconstruction.md)
+- [모델 평가](docs/model-evaluation.md)
+- [한계와 로드맵](docs/limitations.md)
+- [합성 분할 실험 상세 기록](docs/synthetic_segmentation.md)

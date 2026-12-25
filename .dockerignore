@@ -1,0 +1,15 @@
+# Allowlist: only files the Streamlit image needs. .gitignore does not apply to
+# Docker builds, so everything else (data, accounts, outputs, .git) stays out.
+# Add a line here when app.py starts importing a new module.
+**
+
+!requirements.txt
+!app.py
+!brain_mask.py
+!mesh_builder.py
+!mri_loader.py
+!preprocessing.py
+!region_segmentation.py
+!report.py
+!skull_stripping.py
+!utils/*.py
